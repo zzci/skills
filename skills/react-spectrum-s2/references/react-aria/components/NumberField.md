@@ -109,8 +109,11 @@ export function NumberField({label, description, errorMessage, ...props}: Number
     outline: none;
     width: 5.25rem;
     flex: 1;
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
+
+    &:not(:only-child) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
 
     &[data-invalid] {
       border-color: var(--border-color);
@@ -259,7 +262,7 @@ import {NumberField} from 'vanilla-starter/NumberField';
 
 ## Forms
 
-Use the `name` prop to submit the raw number value (not a formatted string) to the server. Set the `isRequired` prop to validate that the user enters a value, or implement custom client or server-side validation. See the [Forms](forms.md) guide to learn more.
+Use the `name` prop to submit the raw number value (not a formatted string) to the server. Set the `isRequired` prop to validate that the user enters a value, or implement custom client or server-side validation. See the [Forms](../guides/forms.md) guide to learn more.
 
 ```tsx
 import {NumberField} from 'vanilla-starter/NumberField';
@@ -400,6 +403,7 @@ import {Form} from 'vanilla-starter/Form';
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `step` | `number | undefined` | — | The amount that the input value changes with each increment or decrement "tick". |
 | `style` | `StyleOrFunction<NumberFieldRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 | `validate` | `((value: number) => true | undefined) | ValidationError | null | undefined` | — | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"aria" | "native" | undefined` | 'native' | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |

@@ -452,7 +452,7 @@ function Example(props) {
 
 ## Single selection
 
-In some components like [Tabs](Tabs.md), only single selection is supported. In this case, the singular `selectedKey` and `defaultSelectedKey` props are available instead of their plural variants. These accept a single id instead of a `Set` as their value.
+In some components like [Tabs](../components/Tabs.md), only single selection is supported. In this case, the singular `selectedKey` and `defaultSelectedKey` props are available instead of their plural variants. These accept a single id instead of a `Set` as their value.
 
 ```tsx
 import type {Key} from 'react-aria-components/Tabs';
@@ -624,7 +624,7 @@ function SelectableItem({id, children}) {
 | `onAuxClick` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onAuxClickCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onBeforeInput` | `React.InputEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onBeforeInputCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onBeforeInputCapture` | `React.InputEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onBeforeToggle` | `React.ToggleEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onBlur` | `React.FocusEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onBlurCapture` | `React.FocusEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -632,8 +632,8 @@ function SelectableItem({id, children}) {
 | `onCanPlayCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onCanPlayThrough` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onCanPlayThroughCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onChange` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onChangeCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onChange` | `React.ChangeEventHandler<HTMLDivElement, Element> | undefined` | — |  |
+| `onChangeCapture` | `React.ChangeEventHandler<HTMLDivElement, Element> | undefined` | — |  |
 | `onClick` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onClickCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onCompositionEnd` | `React.CompositionEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -680,10 +680,10 @@ function SelectableItem({id, children}) {
 | `onFocusCapture` | `React.FocusEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onGotPointerCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onGotPointerCaptureCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onInput` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onInputCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onInvalid` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onInvalidCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onInput` | `React.InputEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onInputCapture` | `React.InputEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onInvalid` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onInvalidCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onKeyDown` | `React.KeyboardEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onKeyDownCapture` | `React.KeyboardEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onKeyUp` | `React.KeyboardEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -736,8 +736,8 @@ function SelectableItem({id, children}) {
 | `onProgressCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onRateChange` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onRateChangeCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onReset` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onResetCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onReset` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onResetCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onScroll` | `React.UIEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onScrollCapture` | `React.UIEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onScrollEnd` | `React.UIEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -750,8 +750,8 @@ function SelectableItem({id, children}) {
 | `onSelectCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onStalled` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onStalledCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onSubmit` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onSubmitCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onSubmit` | `React.SubmitEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onSubmitCapture` | `React.SubmitEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onSuspend` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onSuspendCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onTimeUpdate` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -780,7 +780,7 @@ function SelectableItem({id, children}) {
 | `onWheel` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onWheelCapture` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `part` | `string | undefined` | — |  |
-| `popover` | `"" | "auto" | "manual" | undefined` | — |  |
+| `popover` | `"" | "auto" | "hint" | "manual" | undefined` | — |  |
 | `popoverTarget` | `string | undefined` | — |  |
 | `popoverTargetAction` | `"hide" | "show" | "toggle" | undefined` | — |  |
 | `prefix` | `string | undefined` | — |  |

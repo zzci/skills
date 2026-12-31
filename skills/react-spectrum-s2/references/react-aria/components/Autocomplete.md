@@ -250,14 +250,14 @@ export function CommandPalette<T>(props: CommandPaletteProps<T>) {
   UNSAFE_style={{maxWidth: 500}}
 >
   <Heading>Autocomplete vs. ComboBox</Heading>
-  <Content>Use [ComboBox](ComboBox.md) to **select one or more values** from a pre-defined set of options. Use Autocomplete to **filter a collection** or provide **text completions**.</Content>
+  <Content>Use [ComboBox](./ComboBox.md) to **select one or more values** from a pre-defined set of options. Use Autocomplete to **filter a collection** or provide **text completions**.</Content>
 </InlineAlert>
 
 ## Content
 
-Autocomplete filters a collection component using a [TextField](TextField.md) or [SearchField](SearchField.md). It can be used to build UI patterns such as command palettes, searchable menus, filterable selects, and more.
+Autocomplete filters a collection component using a [TextField](./TextField.md) or [SearchField](./SearchField.md). It can be used to build UI patterns such as command palettes, searchable menus, filterable selects, and more.
 
-[Menu](Menu.md) and [ListBox](ListBox.md) support **virtual focus**, which allows arrow key navigation within the list while the text input is focused. Use `disableVirtualFocus` to require the user to tab between the input and list.
+[Menu](./Menu.md) and [ListBox](./ListBox.md) support **virtual focus**, which allows arrow key navigation within the list while the text input is focused. Use `disableVirtualFocus` to require the user to tab between the input and list.
 
 ## Menu example
 
@@ -824,7 +824,7 @@ const stocks = [
   {
     id: 10,
     symbol: 'THQ',
-    name: 'Tekla Healthcare Opportunies Fund',
+    name: 'Tekla Healthcare Opportunities Fund',
     sector: 'n/a',
     marketCap: '$772.41M',
     industry: 'n/a',

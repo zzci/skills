@@ -17,7 +17,7 @@ import {Picker, PickerItem} from '@react-spectrum/s2/Picker';
 
 ## Content
 
-`Picker` follows the [Collection Components API](collections.md?component=Picker), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
+`Picker` follows the [Collection Components API](../guides/collections.md?component=Picker), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
 
 ```tsx
 import {Picker, PickerItem} from '@react-spectrum/s2/Picker';
@@ -178,7 +178,7 @@ function AsyncLoadingExample() {
 
 ### Links
 
-Use the `href` prop on a `<PickerItem>` to create a link. See the [getting started guide](getting-started.md) to learn how to integrate with your framework. Link items in a `Picker` are not selectable.
+Use the `href` prop on a `<PickerItem>` to create a link. See the [getting started guide](../guides/getting-started.md) to learn how to integrate with your framework. Link items in a `Picker` are not selectable.
 
 ```tsx
 import {Picker, PickerItem} from '@react-spectrum/s2/Picker';
@@ -271,7 +271,7 @@ function Example() {
 
 ## Forms
 
-Use the `name` prop to submit the `id` of the selected item to the server. Set the `isRequired` prop to validate that the user selects an option, or implement custom client or server-side validation. See the [Forms](forms.md) guide to learn more.
+Use the `name` prop to submit the `id` of the selected item to the server. Set the `isRequired` prop to validate that the user selects an option, or implement custom client or server-side validation. See the [Forms](../guides/forms.md) guide to learn more.
 
 ```tsx
 import {Picker, PickerItem} from '@react-spectrum/s2/Picker';
@@ -372,7 +372,6 @@ function Example(props) {
 | `direction` | `"bottom" | "top" | undefined` | 'bottom' | Direction the menu will render relative to the Picker. |
 | `disabledKeys` | `Iterable<Key> | undefined` | — | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
 | `errorMessage` | `((v: ValidationResult) => ReactNode) | React.ReactNode` | — | An error message for the field. |
-| `excludeFromTabOrder` | `boolean | undefined` | — | Whether to exclude the element from the sequential tab order. If true, the element will not be focusable via the keyboard by tabbing. This should be avoided except in rare scenarios where an alternative means of accessing the element or its functionality via the keyboard is available. |
 | `form` | `string | undefined` | — | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
 | `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `isDisabled` | `boolean | undefined` | — | Whether the input is disabled. |

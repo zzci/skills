@@ -72,7 +72,7 @@ function Example(props) {
 
 ## Content
 
-`Menu` follows the [Collection Components API](collections.md?component=Menu), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
+`Menu` follows the [Collection Components API](../guides/collections.md?component=Menu), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
 
 ```tsx
 import {Menu, MenuTrigger, MenuItem} from '@react-spectrum/s2/Menu';
@@ -239,7 +239,7 @@ import {ActionButton} from '@react-spectrum/s2/ActionButton';
 
 ### Unavailable items
 
-Wrap a `<MenuItem>` with an `<UnavailableMenuItemTrigger>` to disable the item's default action and show a [contextual help](ContextualHelp.md) popover instead.
+Wrap a `<MenuItem>` with an `<UnavailableMenuItemTrigger>` to disable the item's default action and show a [contextual help](./ContextualHelp.md) popover instead.
 
 ```tsx
 import {ActionButton} from '@react-spectrum/s2/ActionButton';
@@ -264,9 +264,58 @@ function Example(props) {
 }
 ```
 
+### Asynchronous loading
+
+Use the `loadingState` and `onLoadMore` props to enable async loading and infinite scrolling.
+
+```tsx
+import {MenuTrigger, Menu, MenuItem} from '@react-spectrum/s2/Menu';
+import {ActionButton} from '@react-spectrum/s2/ActionButton';
+import {useAsyncList} from '@react-spectrum/s2/useAsyncList';
+import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
+
+interface Character {
+  name: string
+}
+
+function Example() {
+  let list = useAsyncList<Character>({
+    async load({signal, cursor}) {
+      if (cursor) {
+        cursor = cursor.replace(/^http:\/\//i, 'https://');
+      }
+
+      let res = await fetch(cursor || 'https://swapi.py4e.com/api/people/', {signal});
+      let json = await res.json();
+
+      return {
+        items: json.results,
+        cursor: json.next
+      };
+    }
+  });
+
+  return (
+    <MenuTrigger>
+      <ActionButton>Select Character</ActionButton>
+      <Menu
+        styles={style({width: 150})}
+        aria-label="Star Wars Characters"
+        items={list.items}
+        /*- begin highlight -*/
+        loadingState={list.loadingState}
+        onLoadMore={list.loadMore}>
+        {/*- end highlight -*/}
+        {item => <MenuItem id={item.name}>{item.name}</MenuItem>}
+      </Menu>
+    </MenuTrigger>
+  );
+}
+```
+
 ### Links
 
-Use the `href` prop on a `<MenuItem>` to create a link. See the [getting started guide](getting-started.md) to learn how to integrate with your framework.
+Use the `href` prop on a `<MenuItem>` to create a link. See the [getting started guide](../guides/getting-started.md) to learn how to integrate with your framework.
 
 ```tsx
 import {Menu, MenuTrigger, MenuItem} from '@react-spectrum/s2/Menu';
@@ -291,7 +340,7 @@ function Example(props) {
 
 ### Popover content
 
-Wrap the Menu in a [Popover](Popover.md) to add additional sibling elements. This example includes a header with interactive content.
+Wrap the Menu in a [Popover](./Popover.md) to add additional sibling elements. This example includes a header with interactive content.
 
 ```tsx
 import {Popover} from '@react-spectrum/s2/Popover';
@@ -352,7 +401,7 @@ import Settings from '@react-spectrum/s2/icons/Settings';
 
 ### Autocomplete
 
-Use [Autocomplete](react-aria:Autocomplete.md) from React Aria Components with a [SearchField](SearchField.md) to make a menu searchable.
+Use [Autocomplete](https://react-aria.adobe.com/Autocomplete) from React Aria Components with a [SearchField](./SearchField.md) to make a menu searchable.
 
 ```tsx
 import {MenuTrigger, Menu, MenuItem} from '@react-spectrum/s2/Menu';
@@ -391,9 +440,35 @@ function Example() {
 }
 ```
 
+### Virtualized content
+
+Set `isVirtualized` on a `Menu` to virtualize its contents.
+
+```tsx
+import {Menu, MenuTrigger, MenuItem} from '@react-spectrum/s2/Menu';
+import {ActionButton} from '@react-spectrum/s2/ActionButton';
+import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
+
+let items = Array.from({length: 100}, (_, index) => ({
+  id: `item-${index}`,
+  name: `Item ${index + 1}`
+}));
+
+<MenuTrigger>
+  <ActionButton>Open menu</ActionButton>
+  <Menu
+    isVirtualized
+    styles={style({width: 120})}
+    aria-label="Virtualized menu"
+    items={items}>
+    {item => <MenuItem id={item.id}>{item.name}</MenuItem>}
+  </Menu>
+</MenuTrigger>
+```
+
 ## Selection
 
-Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` prop of the items. Items can be disabled with the `isDisabled` prop. See the [selection guide](selection.md?component=Menu) for more details.
+Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` prop of the items. Items can be disabled with the `isDisabled` prop. See the [selection guide](../guides/selection.md?component=Menu) for more details.
 
 ```tsx
 import {Menu, MenuTrigger, MenuItem, Selection} from '@react-spectrum/s2/Menu';
@@ -607,9 +682,12 @@ const styles = style({
 | `escapeKeyBehavior` | `"clearSelection" | "none" | undefined` | 'clearSelection' | Whether pressing the escape key should clear selection in the menu or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. |
 | `hideLinkOutIcon` | `boolean | undefined` | — | Hides the default link out icons on menu items that open links in a new tab. |
 | `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
+| `isVirtualized` | `boolean | undefined` | false | Whether the Menu should be virtualized. Submenus inherit this from their parent menu by default. |
 | `items` | `Iterable<T> | undefined` | — | Item objects in the collection. |
+| `loadingState` | `LoadingState | undefined` | — | The current loading state of the Menu. |
 | `onAction` | `((key: Key, value: T) => void) | undefined` | — | Handler that is called when an item is selected. |
 | `onClose` | `(() => void) | undefined` | — | Handler that is called when the menu should close after selecting an item. |
+| `onLoadMore` | `(() => any) | undefined` | — | Handler that is called when more items should be loaded, e.g. while scrolling near the bottom. |
 | `onSelectionChange` | `((keys: Selection) => void) | undefined` | — | Handler that is called when the selection changes. |
 | `selectedKeys` | `"all" | Iterable<Key> | undefined` | — | The currently selected keys in the collection (controlled). |
 | `selectionMode` | `SelectionMode | undefined` | — | The type of selection that is allowed in the collection. |

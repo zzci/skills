@@ -56,7 +56,7 @@ an element when either the element itself or a descendant element has focus. Thi
 the [:focus-within](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-within) pseudo class
 in CSS.
 
-To handle focus events on only the target element, and not descendants, see [useFocus](useFocus.md).
+To handle focus events on only the target element, and not descendants, see [useFocus](./useFocus.md).
 
 ## API
 

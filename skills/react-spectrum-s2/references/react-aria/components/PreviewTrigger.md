@@ -164,7 +164,7 @@ function Example(props) {
 
 ## Custom trigger
 
-`PreviewTrigger` works with any focusable React Aria component (e.g. [Link](Link.md), [Button](Button.md), etc.). Use the `<Focusable>` component to wrap a custom trigger element such as a third party component or DOM element.
+`PreviewTrigger` works with any focusable React Aria component (e.g. [Link](./Link.md), [Button](./Button.md), etc.). Use the `<Focusable>` component to wrap a custom trigger element such as a third party component or DOM element.
 
 ```tsx
 "use client"

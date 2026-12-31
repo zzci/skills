@@ -14,7 +14,7 @@ information on formatting options.
 ## Example
 
 This example displays the current date for two locales: USA, and Russia. Two instances of the `CurrentDate` component are rendered,
-using the [I18nProvider](I18nProvider.md) to specify the locale to display.
+using the [I18nProvider](./I18nProvider.md) to specify the locale to display.
 
 ```tsx
 'use client';

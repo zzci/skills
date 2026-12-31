@@ -4,7 +4,7 @@ React Aria offers two complementary APIs: high level **React Aria Components** a
 
 ## When to use hooks
 
-Most applications should start with [React Aria Components](index.md). They provide accessible, fully featured building blocks with minimal code, and offer extensive [styling](styling.md) and [customization](customization.md) options that cover the majority of use cases.
+Most applications should start with [React Aria Components](index.md). They provide accessible, fully featured building blocks with minimal code, and offer extensive [styling](./styling.md) and [customization](./customization.md) options that cover the majority of use cases.
 
 Reach for hooks when you need to go further:
 
@@ -29,7 +29,7 @@ function Button(props) {
 }
 ```
 
-See [useButton](Button/useButton.md) and [useCalendar](Calendar/useCalendar.md) for complete from-scratch examples. The examples throughout these hook docs are available as a downloadable starter:
+See [useButton](../components/Button/useButton.md) and [useCalendar](../components/Calendar/useCalendar.md) for complete from-scratch examples. The examples throughout these hook docs are available as a downloadable starter:
 
 <HooksStarterKit/>
 
@@ -37,11 +37,11 @@ See [useButton](Button/useButton.md) and [useCalendar](Calendar/useCalendar.md) 
 
 Using hooks isn't all-or-nothing. A hook returns props that you can pass to React Aria Components via context, following the [Reusing children](#reusing-children) pattern. This lets you implement a component's behavior with a hook while reusing the styled sub-components you already have for the individual parts.
 
-For example, [useSelect](Select/useSelect.md), [useComboBox](ComboBox/useComboBox.md), and [useDateRangePicker](DateRangePicker/useDateRangePicker.md) build the overall component with a hook, then render React Aria Components for the button, popover, listbox, and calendar.
+For example, [useSelect](../components/Select/useSelect.md), [useComboBox](../components/ComboBox/useComboBox.md), and [useDateRangePicker](../components/DateRangePicker/useDateRangePicker.md) build the overall component with a hook, then render React Aria Components for the button, popover, listbox, and calendar.
 
 ### Consuming component contexts
 
-Each React Aria component exports a corresponding [context](customization.md#contexts). You can build a custom implementation of a component using Hooks by consuming from the relevant context with `useContextProps`.
+Each React Aria component exports a corresponding [context](./customization.md#contexts). You can build a custom implementation of a component using Hooks by consuming from the relevant context with `useContextProps`.
 
 This example shows how a custom checkbox can consume `CheckboxContext` so it receives props from parent React Aria Components.
 
@@ -61,7 +61,7 @@ const MyCheckbox = React.forwardRef((props: CheckboxProps, ref: React.ForwardedR
 });
 ```
 
-Since `MyCheckbox` consumes from `CheckboxContext`, it can replace the built-in `Checkbox` within a [Table](Table.md) or [GridList](GridList.md) without rewriting the rest of the pattern.
+Since `MyCheckbox` consumes from `CheckboxContext`, it can replace the built-in `Checkbox` within a [Table](../components/Table.md) or [GridList](../components/GridList.md) without rewriting the rest of the pattern.
 
 ```tsx
 <GridList>
@@ -78,7 +78,7 @@ Since `MyCheckbox` consumes from `CheckboxContext`, it can replace the built-in 
 
 You can also provide values for React Aria Components from a Hook-based implementation. This lets you customize the parent of a larger pattern while reusing existing child components.
 
-This example follows the [useNumberField](NumberField/useNumberField.md) docs, then uses [Provider](customization.md#provider) to send values returned by the hook to each child through its corresponding context.
+This example follows the [useNumberField](../components/NumberField/useNumberField.md) docs, then uses [Provider](./customization.md#provider) to send values returned by the hook to each child through its corresponding context.
 
 ```tsx
 import type {NumberFieldProps} from 'react-aria-components/NumberField';
@@ -139,7 +139,7 @@ Because `CustomNumberField` provides values for `Group`, `Input`, `Label`, and `
 
 ### Supporting render props
 
-To support the [render props](styling.md#render-props) API in a fully custom component, use `useRenderProps`. It resolves the `className`, `style`, and `children` props against the `values` you provide, and returns the computed values to spread onto your element.
+To support the [render props](./styling.md#render-props) API in a fully custom component, use `useRenderProps`. It resolves the `className`, `style`, and `children` props against the `values` you provide, and returns the computed values to spread onto your element.
 
 ```tsx
 import {useRenderProps} from 'react-aria-components';

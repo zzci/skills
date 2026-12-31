@@ -76,7 +76,7 @@ By default, React Spectrum chooses the locale matching the user’s browser/oper
 
 ## Client side routing
 
-The Provider component accepts an optional `router` prop. This enables React Spectrum components that render links to perform client side navigation using your application or framework's client side router. See the [getting started guide](getting-started.md) for details on how to set this up.
+The Provider component accepts an optional `router` prop. This enables React Spectrum components that render links to perform client side navigation using your application or framework's client side router. See the [getting started guide](../guides/getting-started.md) for details on how to set this up.
 
 ```tsx
 let navigate = useNavigateFromYourRouter();

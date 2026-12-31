@@ -155,7 +155,7 @@ export function ToggleButtonGroup(props: ToggleButtonGroupProps) {
 
 ## Selection
 
-Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` of each `<ToggleButton>`. Items can be disabled with the `isDisabled` prop. See the [selection guide](selection.md?component=ToggleButtonGroup) for more details.
+Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` of each `<ToggleButton>`. Items can be disabled with the `isDisabled` prop. See the [selection guide](../guides/selection.md?component=ToggleButtonGroup) for more details.
 
 ```tsx
 import type {Key} from 'react-aria-components/ToggleButtonGroup';
@@ -198,7 +198,7 @@ function Example(props) {
 
 ### Animation
 
-Render a [SelectionIndicator](selection.md#animated-selectionindicator) within each `ToggleButton` to animate selection changes.
+Render a [SelectionIndicator](../guides/selection.md#animated-selectionindicator) within each `ToggleButton` to animate selection changes.
 
 ```tsx
 import {ToggleButtonGroup, ToggleButton, ToggleButtonProps, SelectionIndicator} from 'react-aria-components/ToggleButtonGroup';
@@ -329,4 +329,5 @@ function SegmentedControlItem(props: ToggleButtonProps) {
 | `selectionMode` | `"multiple" | "single" | undefined` | 'single' | Whether single or multiple selection is enabled. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<ToggleButtonGroupRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |

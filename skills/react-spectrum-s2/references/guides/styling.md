@@ -4,7 +4,7 @@ Learn how to use the `style` macro to apply Spectrum tokens directly in your com
 
 ## Style macro
 
-The `style` macro runs at build time and returns a class name that applies Spectrum 2 design tokens (colors, spacing, sizing, typography, etc.). See the [reference](style-macro.md) for a full list of supported values.
+The `style` macro runs at build time and returns a class name that applies Spectrum 2 design tokens (colors, spacing, sizing, typography, etc.). See the [reference](./style-macro.md) for a full list of supported values.
 
 ```tsx
 import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
@@ -101,7 +101,7 @@ Define conditional values such as media queries, UI states (e.g. hover, press), 
 In the example above, the keys of the nested object now map out the "conditions" that govern the padding of the `div`. This translates to the following:
 
 - If the viewport is larger than `2560px`, the padding is `64px`.
-- Else if the viewport matches the `lg` [breakpoint](style-macro.md#conditions) (`1024px`), the padding is `32px`.
+- Else if the viewport matches the `lg` [breakpoint](./style-macro.md#conditions) (`1024px`), the padding is `32px`.
 - Otherwise, the padding is `8px`.
 
 Conditions are mutually exclusive and ordered. The macro uses CSS cascade layers so the last matching condition wins without specificity issues.
@@ -241,7 +241,7 @@ const buttonStyle = style({
 <Button className={buttonStyle}>Press me</Button>
 ```
 
-See the [Utilities](style-macro.md#utilities) section in the style macro reference page for a full list of available utilities and examples.
+See the [Utilities](./style-macro.md#utilities) section in the style macro reference page for a full list of available utilities and examples.
 
 ## Setting CSS variables
 
@@ -270,7 +270,7 @@ Follow these best practices:
 - Use a CSS minifier like `lightningcss` to deduplicate common rules (consider in dev for easier debugging).
 - Bundle all CSS for S2 components and style macros into a single CSS bundle rather than code splitting to avoid duplicate rules across chunks.
 
-See the [getting started guide](getting-started.md) to learn how to setup your framework or bundler.
+See the [getting started guide](./getting-started.md) to learn how to setup your framework or bundler.
 
 ## CSS Resets
 
@@ -284,7 +284,7 @@ CSS resets are strongly discouraged. Global CSS selectors can unintentionally af
 
 ## Custom components
 
-If you want to build custom components that follow Spectrum styling, you can use the `style` macro with [React Aria Components](react-aria:.md).
+If you want to build custom components that follow Spectrum styling, you can use the `style` macro with [React Aria Components](https://react-aria.adobe.com/).
 
 ```tsx
 import {Checkbox} from 'react-aria-components/Checkbox';
@@ -311,7 +311,7 @@ These tools improve the developer experience when using style macros:
 - This [sandbox](https://codesandbox.io/p/devbox/react-spectrum-s2-style-macro-template-h6fpsq) is preconfigured to support React Spectrum S2, React Aria Components, and
   the `style` macros for quick prototyping.
 
-- See [Working with AI](ai.md) to learn how to install the MCP server or Agent Skills for your AI coding tools.
+- See [Working with AI](./ai.md) to learn how to install the MCP server or Agent Skills for your AI coding tools.
 
 ## FAQ
 

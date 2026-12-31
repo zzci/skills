@@ -242,7 +242,7 @@ export function SelectSection<T>(props: DropdownSectionProps<T>) {
 
 ## Content
 
-`Select` reuses the `ListBox` component, following the [Collection Components API](collections.md?component=Select). It supports ListBox features such as static and dynamic collections, sections, disabled items, links, text slots, asynchronous loading, etc. See the [ListBox docs](ListBox.md) for more details.
+`Select` reuses the `ListBox` component, following the [Collection Components API](../guides/collections.md?component=Select). It supports ListBox features such as static and dynamic collections, sections, disabled items, links, text slots, asynchronous loading, etc. See the [ListBox docs](./ListBox.md) for more details.
 
 The following example shows a dynamic collection of items, grouped into sections.
 
@@ -294,7 +294,7 @@ function Example() {
 
 ### Autocomplete
 
-`Select` can include additional components as siblings of the `ListBox`. This example uses an [Autocomplete](Autocomplete.md) with a [SearchField](SearchField.md) to let the user filter the items.
+`Select` can include additional components as siblings of the `ListBox`. This example uses an [Autocomplete](./Autocomplete.md) with a [SearchField](./SearchField.md) to let the user filter the items.
 
 ```tsx
 import {Autocomplete, useFilter} from 'react-aria-components/Autocomplete';
@@ -340,7 +340,7 @@ function Example() {
 
 ### TagGroup
 
-Use the `SelectValue` render prop function to display the selected items as a [TagGroup](TagGroup.md).
+Use the `SelectValue` render prop function to display the selected items as a [TagGroup](./TagGroup.md).
 
 ```tsx
 import {Autocomplete, useFilter} from 'react-aria-components/Autocomplete';
@@ -493,7 +493,7 @@ function Example(props) {
 
 ## Forms
 
-Use the `name` prop to submit the `id` of the selected item to the server. Set the `isRequired` prop to validate that the user selects an option, or implement custom client or server-side validation. See the [Forms](forms.md) guide to learn more.
+Use the `name` prop to submit the `id` of the selected item to the server. Set the `isRequired` prop to validate that the user selects an option, or implement custom client or server-side validation. See the [Forms](../guides/forms.md) guide to learn more.
 
 ```tsx
 import {Select, SelectItem} from 'vanilla-starter/Select';
@@ -552,7 +552,6 @@ import {Form} from 'vanilla-starter/Form';
 | `defaultValue` | `ValueType<M> | undefined` | — | The default value (uncontrolled). |
 | `dir` | `string | undefined` | — |  |
 | `disabledKeys` | `Iterable<Key> | undefined` | — | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
-| `excludeFromTabOrder` | `boolean | undefined` | — | Whether to exclude the element from the sequential tab order. If true, the element will not be focusable via the keyboard by tabbing. This should be avoided except in rare scenarios where an alternative means of accessing the element or its functionality via the keyboard is available. |
 | `form` | `string | undefined` | — | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
 | `hidden` | `boolean | undefined` | — |  |
 | `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
@@ -640,6 +639,7 @@ import {Form} from 'vanilla-starter/Form';
 | `shouldCloseOnSelect` | `boolean | undefined` | — | Whether the Select should close when an item is selected. Defaults to true if selectionMode is single, false otherwise. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<SelectRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 | `validate` | `((value: M extends "single" ? Key : Key[]) => true | undefined) | ValidationError | null | undefined` | — | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"aria" | "native" | undefined` | 'native' | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
@@ -744,7 +744,7 @@ import {Form} from 'vanilla-starter/Form';
 | `onAuxClick` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onAuxClickCapture` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onBeforeInput` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
-| `onBeforeInputCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onBeforeInputCapture` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
 | `onBeforeToggle` | `React.ToggleEventHandler<HTMLElement> | undefined` | — |  |
 | `onBlur` | `React.FocusEventHandler<HTMLElement> | undefined` | — |  |
 | `onBlurCapture` | `React.FocusEventHandler<HTMLElement> | undefined` | — |  |
@@ -752,8 +752,8 @@ import {Form} from 'vanilla-starter/Form';
 | `onCanPlayCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onCanPlayThrough` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onCanPlayThroughCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
-| `onChange` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onChangeCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onChange` | `React.ChangeEventHandler<HTMLElement, Element> | undefined` | — |  |
+| `onChangeCapture` | `React.ChangeEventHandler<HTMLElement, Element> | undefined` | — |  |
 | `onClick` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onClickCapture` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onCompositionEnd` | `React.CompositionEventHandler<HTMLElement> | undefined` | — |  |
@@ -800,10 +800,10 @@ import {Form} from 'vanilla-starter/Form';
 | `onFocusCapture` | `React.FocusEventHandler<HTMLElement> | undefined` | — |  |
 | `onGotPointerCapture` | `React.PointerEventHandler<HTMLElement> | undefined` | — |  |
 | `onGotPointerCaptureCapture` | `React.PointerEventHandler<HTMLElement> | undefined` | — |  |
-| `onInput` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onInputCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onInvalid` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onInvalidCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onInput` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
+| `onInputCapture` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
+| `onInvalid` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
+| `onInvalidCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onKeyDown` | `React.KeyboardEventHandler<HTMLElement> | undefined` | — |  |
 | `onKeyDownCapture` | `React.KeyboardEventHandler<HTMLElement> | undefined` | — |  |
 | `onKeyUp` | `React.KeyboardEventHandler<HTMLElement> | undefined` | — |  |
@@ -856,8 +856,8 @@ import {Form} from 'vanilla-starter/Form';
 | `onProgressCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onRateChange` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onRateChangeCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
-| `onReset` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onResetCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onReset` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
+| `onResetCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onScroll` | `React.UIEventHandler<HTMLElement> | undefined` | — |  |
 | `onScrollCapture` | `React.UIEventHandler<HTMLElement> | undefined` | — |  |
 | `onScrollEnd` | `React.UIEventHandler<HTMLElement> | undefined` | — |  |
@@ -870,8 +870,8 @@ import {Form} from 'vanilla-starter/Form';
 | `onSelectCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onStalled` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onStalledCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
-| `onSubmit` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onSubmitCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onSubmit` | `React.SubmitEventHandler<HTMLElement> | undefined` | — |  |
+| `onSubmitCapture` | `React.SubmitEventHandler<HTMLElement> | undefined` | — |  |
 | `onSuspend` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onSuspendCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onTimeUpdate` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
@@ -900,7 +900,7 @@ import {Form} from 'vanilla-starter/Form';
 | `onWheel` | `React.WheelEventHandler<HTMLElement> | undefined` | — |  |
 | `onWheelCapture` | `React.WheelEventHandler<HTMLElement> | undefined` | — |  |
 | `part` | `string | undefined` | — |  |
-| `popover` | `"" | "auto" | "manual" | undefined` | — |  |
+| `popover` | `"" | "auto" | "hint" | "manual" | undefined` | — |  |
 | `popoverTarget` | `string | undefined` | — |  |
 | `popoverTargetAction` | `"hide" | "show" | "toggle" | undefined` | — |  |
 | `prefix` | `string | undefined` | — |  |

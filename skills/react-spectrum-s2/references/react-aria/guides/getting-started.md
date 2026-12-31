@@ -266,11 +266,11 @@ If you're building a full component library, download a pre-built [Storybook](ht
 
 ### Working with AI
 
-Use the menu on each page in the docs to open or copy it into your favorite AI assistant. We also have an [MCP server](ai.md#mcp-server) which can be used directly in your IDE, [Agent Skills](ai.md#agent-skills) which can be installed in your project, and [llms.txt](llms.txt) which can help AI agents navigate the docs.
+Use the menu on each page in the docs to open or copy it into your favorite AI assistant. We also have an [MCP server](./ai.md#mcp-server) which can be used directly in your IDE, [Agent Skills](./ai.md#agent-skills) which can be installed in your project, and [llms.txt](../llms.txt) which can help AI agents navigate the docs.
 
 ## Build a component from scratch
 
-In this tutorial, we'll build a custom [Select](Select.md) component.
+In this tutorial, we'll build a custom [Select](../components/Select.md) component.
 
 <StepList>
   <Step>
@@ -315,7 +315,7 @@ In this tutorial, we'll build a custom [Select](Select.md) component.
     }
     ```
 
-    You can also override these defaults with a custom `className` prop, and access states via render props. Check out our [styling guide](styling.md) to learn more.
+    You can also override these defaults with a custom `className` prop, and access states via render props. Check out our [styling guide](./styling.md) to learn more.
   </Step>
 
   <Step>
@@ -378,4 +378,4 @@ In this tutorial, we'll build a custom [Select](Select.md) component.
 
 ## Framework setup
 
-React Aria works out of the box in any React framework. When you're ready, follow our [framework setup](frameworks.md) guide to optimize the bundle size and configure internationalization. To integrate with a client side router, use the `render` prop as described in the [Link](Link.md) docs.
+React Aria works out of the box in any React framework. When you're ready, follow our [framework setup](./frameworks.md) guide to optimize the bundle size and configure internationalization. To integrate with a client side router, use the `render` prop as described in the [Link](../components/Link.md) docs.

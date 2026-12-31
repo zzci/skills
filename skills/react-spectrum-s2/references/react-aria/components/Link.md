@@ -104,6 +104,8 @@ export function Link(props: LinkProps) {
 
 By default, links with an `href` are handled by the browser as regular page navigations. To integrate with a client side router, use the `render` prop to delegate to your router's link component. This supports features like prefetching on hover and avoids full page reloads.
 
+## Next.js example
+
 ```tsx
 import {Link} from 'react-aria-components/Link';
 import NextLink from 'next/link';
@@ -112,6 +114,8 @@ import NextLink from 'next/link';
   About
 </Link>
 ```
+
+## React Router example
 
 ```tsx
 import {Link} from 'react-aria-components/Link';
@@ -122,7 +126,7 @@ import {Link as RouterLink} from 'react-router';
 </Link>
 ```
 
-See the [customization](customization.md#dom-elements) guide for more details on the `render` prop.
+See the [customization](../guides/customization.md#dom-elements) guide for more details on the `render` prop.
 
 ## Events
 
@@ -138,6 +142,7 @@ import {Link} from 'vanilla-starter/Link';
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
+| `aria-current` | `boolean | "true" | "false" | "date" | "location" | "page" | "step" | "time" | undefined` | — | Indicates whether this element represents the current item within a container or set of related elements. |
 | `aria-describedby` | `string | undefined` | — | Identifies the element (or elements) that describes the object. |
 | `aria-details` | `string | undefined` | — | Identifies the element (or elements) that provide a detailed, extended description for the object. |
 | `aria-label` | `string | undefined` | — | Defines a string value that labels the current element. |
@@ -238,5 +243,6 @@ import {Link} from 'vanilla-starter/Link';
 | `routerOptions` | `undefined` | — | Options for the configured client side router. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<LinkRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `target` | `React.HTMLAttributeAnchorTarget | undefined` | — | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 | `translate` | `"no" | "yes" | undefined` | — |  |

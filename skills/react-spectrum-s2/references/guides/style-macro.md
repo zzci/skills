@@ -146,6 +146,7 @@ Note that `font` should be applied on a per element basis rather than globally s
 | `overflow`, `overflowX`, `overflowY` | `'auto'`, `'hidden'`, `'clip'`, `'visible'`, `'scroll'` |
 | `overscrollBehavior`, `overscrollBehaviorX`, `overscrollBehaviorY` | `'auto'`, `'contain'`, `'none'` |
 | `placeContent` | `'normal'`, `'center'`, `'start'`, `'end'`, `'space-between'`, `'space-around'`, `'space-evenly'`, `'stretch'` |
+| `scrollbarGutter` | `'auto'`, `'stable'`, `'stable both-edges'` |
 | `scrollBehavior` | `'auto'`, `'smooth'` |
 | `tableLayout` | `'auto'`, `'fixed'` |
 
@@ -289,7 +290,7 @@ import Edit from '@react-spectrum/s2/icons/Edit';
 
 \<Edit styles=\{iconStyle(\{size: 'XL', color: 'positive'})} />;
 
-See the [Icons](icons.md#api) page for more information.
+See the [Icons](../components/icons.md#api) page for more information.
 
 ### css
 

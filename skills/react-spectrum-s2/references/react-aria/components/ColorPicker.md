@@ -176,7 +176,7 @@ function Example() {
 
 ### Channel sliders
 
-This example uses [ColorSlider](ColorSlider.md) to allow a user to adjust each channel of a color value, with a [Select](Select.md) to switch between color spaces.
+This example uses [ColorSlider](./ColorSlider.md) to allow a user to adjust each channel of a color value, with a [Select](./Select.md) to switch between color spaces.
 
 ```tsx
 import {getColorChannels, type ColorSpace} from 'react-aria-components/ColorPicker';
@@ -209,7 +209,7 @@ function Example() {
 
 ### Color wheel
 
-This example combines a [ColorWheel](ColorWheel.md) and [ColorArea](ColorArea.md) to build an HSB color picker.
+This example combines a [ColorWheel](./ColorWheel.md) and [ColorArea](./ColorArea.md) to build an HSB color picker.
 
 ```tsx
 import {ColorPicker} from 'vanilla-starter/ColorPicker';
@@ -233,7 +233,7 @@ import {ColorArea} from 'vanilla-starter/ColorArea';
 
 ### Channel fields
 
-This example uses [ColorField](ColorField.md) to allow a user to edit the value of each color channel as a number, along with a [Select](Select.md) to switch between color spaces.
+This example uses [ColorField](./ColorField.md) to allow a user to edit the value of each color channel as a number, along with a [Select](./Select.md) to switch between color spaces.
 
 ```tsx
 import {getColorChannels, type ColorSpace} from 'react-aria-components/ColorPicker';
@@ -272,7 +272,7 @@ function Example() {
 
 ### Swatches
 
-This example uses a [ColorSwatchPicker](ColorSwatchPicker.md) to provide color presets for a color picker.
+This example uses a [ColorSwatchPicker](./ColorSwatchPicker.md) to provide color presets for a color picker.
 
 ```tsx
 import {ColorPicker} from 'vanilla-starter/ColorPicker';

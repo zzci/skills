@@ -14,7 +14,7 @@ import {Breadcrumbs, Breadcrumb} from '@react-spectrum/s2/Breadcrumbs';
 
 ## Content
 
-`Breadcrumbs` follows the [Collection Components API](collections.md?component=Breadcrumbs), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children. The `onAction` event is called when a user presses a breadcrumb.
+`Breadcrumbs` follows the [Collection Components API](../guides/collections.md?component=Breadcrumbs), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children. The `onAction` event is called when a user presses a breadcrumb.
 
 ```tsx
 import {Breadcrumbs, Breadcrumb, type Key} from '@react-spectrum/s2/Breadcrumbs';

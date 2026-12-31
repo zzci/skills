@@ -44,7 +44,7 @@ import {TooltipTrigger} from 'hooks-starter/Tooltip';
 | `containerPadding` | `number | undefined` | 12 | The placement padding that should be applied between the element and its surrounding container. |
 | `crossOffset` | `number | undefined` | 0 | The additional offset applied along the cross axis between the element and its anchor element. |
 | `defaultOpen` | `boolean | undefined` | — | Whether the overlay is open by default (uncontrolled). |
-| `delay` | `number | undefined` | 1500 | The delay time for the tooltip to show up. [See guidelines](https://spectrum.adobe.com/page/tooltip/#Immediate-or-delayed-appearance). |
+| `delay` | `number | undefined` | 1500 | The delay time for the tooltip to show up. [See guidelines](https://spectrum.adobe.com/web/rsp/components/tooltip#behaviors). |
 | `isDisabled` | `boolean | undefined` | — | Whether the tooltip should be disabled, independent from the trigger. |
 | `isOpen` | `boolean | undefined` | — | Whether the overlay is open by default (controlled). |
 | `onOpenChange` | `((isOpen: boolean) => void) | undefined` | — | Handler that is called when the overlay's open state changes. |

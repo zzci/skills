@@ -26,7 +26,7 @@ import TextUnderline from '@react-spectrum/s2/icons/TextUnderline';
 
 ## Selection
 
-Use the `selectionMode` prop to enable single or multiple selection. The selected toggle buttons can be controlled via the `selectedKeys` prop, matching the `id` of each `<ToggleButton>`. Toggle buttons can be disabled with the `isDisabled` prop. See the [selection guide](selection.md?component=ToggleButtonGroup) for more details.
+Use the `selectionMode` prop to enable single or multiple selection. The selected toggle buttons can be controlled via the `selectedKeys` prop, matching the `id` of each `<ToggleButton>`. Toggle buttons can be disabled with the `isDisabled` prop. See the [selection guide](../guides/selection.md?component=ToggleButtonGroup) for more details.
 
 ```tsx
 import {ToggleButtonGroup, ToggleButton, type Key} from '@react-spectrum/s2/ToggleButtonGroup';
@@ -91,9 +91,9 @@ function Example(props) {
 | `disallowEmptySelection` | `boolean | undefined` | — | Whether the collection allows empty selection. |
 | `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `isDisabled` | `boolean | undefined` | — | Whether the group is disabled. |
-| `isEmphasized` | `boolean | undefined` | — | Whether the button should be displayed with an [emphasized style](https://spectrum.adobe.com/page/action-button/#Emphasis). |
+| `isEmphasized` | `boolean | undefined` | — | Whether the button should be displayed with an [emphasized style](https://spectrum.adobe.com/web/rsp/components/action-button#component-options). |
 | `isJustified` | `boolean | undefined` | — | Whether the buttons should divide the container width equally. |
-| `isQuiet` | `boolean | undefined` | — | Whether the button should be displayed with a [quiet style](https://spectrum.adobe.com/page/action-button/#Quiet). |
+| `isQuiet` | `boolean | undefined` | — | Whether the button should be displayed with a [quiet style](https://spectrum.adobe.com/web/rsp/components/action-button#component-options). |
 | `onSelectionChange` | `((keys: Set<Key>) => void) | undefined` | — | Handler that is called when the selection changes. |
 | `orientation` | `"horizontal" | "vertical" | undefined` | 'horizontal' | The axis the group should align with. |
 | `selectedKeys` | `Iterable<Key> | undefined` | — | The currently selected keys in the collection (controlled). |

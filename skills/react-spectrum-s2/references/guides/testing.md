@@ -195,16 +195,16 @@ it('my test case', async function () {
 
 Below is a list of the ARIA patterns testers currently supported by createTester. See the accompanying component testing docs pages for a sample of how to use the testers in your test suite.
 
-- [CheckboxGroup](./CheckboxGroup/testing.md)
-- [ComboBox](./ComboBox/testing.md)
-- [Dialog](./Dialog/testing.md)
-- [ListView](./ListView/testing.md)
-- [Menu](./Menu/testing.md)
-- [Picker](./Picker/testing.md)
-- [RadioGroup](./RadioGroup/testing.md)
-- [TableView](./TableView/testing.md)
-- [Tabs](./Tabs/testing.md)
-- [TreeView](./TreeView/testing.md)
+- [CheckboxGroup](../testing/CheckboxGroup/testing.md)
+- [ComboBox](../testing/ComboBox/testing.md)
+- [Dialog](../testing/Dialog/testing.md)
+- [ListView](../testing/ListView/testing.md)
+- [Menu](../testing/Menu/testing.md)
+- [Picker](../testing/Picker/testing.md)
+- [RadioGroup](../testing/RadioGroup/testing.md)
+- [TableView](../testing/TableView/testing.md)
+- [Tabs](../testing/Tabs/testing.md)
+- [TreeView](../testing/TreeView/testing.md)
 
 ## Related Types
 

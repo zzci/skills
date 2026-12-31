@@ -38,7 +38,7 @@ import {LabeledValue} from '@react-spectrum/s2/LabeledValue';
 
 ### Dates and times
 
-The `value` prop may be set to a JavaScript [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) object, or one of the types from [@internationalized/date](react-aria:internationalized/date/.md) to display a date or time, which is formatted according to the user's locale. Custom `formatOptions` can also be provided control the exact date format. This prop is compatible
+The `value` prop may be set to a JavaScript [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) object, or one of the types from [@internationalized/date](https://react-aria.adobe.com/internationalized/date/) to display a date or time, which is formatted according to the user's locale. Custom `formatOptions` can also be provided control the exact date format. This prop is compatible
 with the option parameter of [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat).
 
 ```tsx
@@ -47,7 +47,7 @@ import {LabeledValue} from '@react-spectrum/s2';
 <LabeledValue />
 ```
 
-By default, the formatting depends on the type of value provided. Above, a [CalendarDate](react-aria:internationalized/date/CalendarDate.md) is provided, so only the date is displayed. To display a time, pass a [Time](react-aria:internationalized/date/Time.md) object. You can also provide a [CalendarDateTime](react-aria:internationalized/date/CalendarDateTime.md) or [ZonedDateTime](react-aria:internationalized/date/ZonedDateTime.md) to display a date with a time.
+By default, the formatting depends on the type of value provided. Above, a [CalendarDate](https://react-aria.adobe.com/internationalized/date/CalendarDate) is provided, so only the date is displayed. To display a time, pass a [Time](https://react-aria.adobe.com/internationalized/date/Time) object. You can also provide a [CalendarDateTime](https://react-aria.adobe.com/internationalized/date/CalendarDateTime) or [ZonedDateTime](https://react-aria.adobe.com/internationalized/date/ZonedDateTime) to display a date with a time.
 
 ```tsx
 "use client"

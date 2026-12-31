@@ -34,7 +34,7 @@ By default, `useLabel` assumes that the label is a native HTML label element.
 However, if you are labeling a non-native form element, be sure to use an
 element other than a `<label>` and set the `labelElementType` prop appropriately.
 
-See [useRadioGroup](RadioGroup/useRadioGroup.md#example) and [useTextField](TextField/useTextField.md#example)
+See [useRadioGroup](../components/RadioGroup/useRadioGroup.md#example) and [useTextField](../components/TextField/useTextField.md#example)
 for examples of how `useLabel` is used by components.
 
 ## API

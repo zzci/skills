@@ -100,7 +100,7 @@ export function TimeField<T extends TimeValue>({
 
 ## Value
 
-Use the `value` or `defaultValue` prop to set the time value, using objects in the [@internationalized/date](internationalized/date/.md) package. `TimeField` accepts plain [Time](internationalized/date/Time.md), [CalendarDateTime](internationalized/date/CalendarDateTime.md), or [ZonedDateTime](internationalized/date/ZonedDateTime.md), but only displays the time.
+Use the `value` or `defaultValue` prop to set the time value, using objects in the [@internationalized/date](../internationalized/date/index.md) package. `TimeField` accepts plain [Time](../internationalized/date/Time.md), [CalendarDateTime](../internationalized/date/CalendarDateTime.md), or [ZonedDateTime](../internationalized/date/ZonedDateTime.md), but only displays the time.
 
 ```tsx
 import {Time} from '@internationalized/date';
@@ -137,7 +137,7 @@ import {TimeField} from 'vanilla-starter/TimeField';
 
 ## Forms
 
-Use the `name` prop to submit the selected date to the server as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) string. Set the `isRequired`, `minValue`, or `maxValue` props to validate the value, or implement custom client or server-side validation. See the [Forms](forms.md) guide to learn more.
+Use the `name` prop to submit the selected date to the server as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) string. Set the `isRequired`, `minValue`, or `maxValue` props to validate the value, or implement custom client or server-side validation. See the [Forms](../guides/forms.md) guide to learn more.
 
 ```tsx
 import {Time} from '@internationalized/date';
@@ -294,6 +294,7 @@ import {Form} from 'vanilla-starter/Form';;
 | `render` | `DOMRenderFunction<"div", DateInputRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<DateInputRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### DateSegment
@@ -376,4 +377,5 @@ import {Form} from 'vanilla-starter/Form';;
 | `render` | `DOMRenderFunction<"span", DateSegmentRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `segment` | `IDateSegment` | — |  |
 | `style` | `StyleOrFunction<DateSegmentRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |

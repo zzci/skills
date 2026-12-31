@@ -29,7 +29,7 @@ and is automatically updated when items are removed from the list.
 ## Example
 
 To construct a list, pass an initial set of items along with a function to get a key for each item.
-You can use the state returned by `useListData` to render a [collection component](collections.md).
+You can use the state returned by `useListData` to render a [collection component](../guides/collections.md).
 
 This example renders a `ListBox` using the items managed by `useListData`. It uses the `name` property of each item
 as the unique key for that item, and the `items` property as the children. In addition, it manages the selection state

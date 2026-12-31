@@ -292,7 +292,7 @@ No updates needed.
 - Remove `validationState="valid"` (it is no longer supported in Spectrum 2)
 - Update `Item` to be a `PickerItem`
 - Change `isLoading` to `loadingState` and provide the appropriate loading state.
-- Update `defaultSelectedKey` and `selectedKey` to be `defaultValue` and `value` respectively. See the [Picker](Picker.md#value) documentation for more details.
+- Update `defaultSelectedKey` and `selectedKey` to be `defaultValue` and `value` respectively. See the [Picker](../components/Picker.md#value) documentation for more details.
 
 ### ProgressBar
 
@@ -363,7 +363,7 @@ No updates needed.
 - For dynamic tables, pass a `columns` prop into `Row`
 - For `Row`: Update dynamic render function to pass in `column` instead of `columnKey`
 - Move `loadingState` and `onLoadMore` from `TableBody` to `TableView`
-- For expandable rows, use `treeColumn` to designate your expandable column. `defaultExpanded`, `expandedKeys`, and `onExpandedChange` can be used to set and update your expanded rows. See the [TableView](TableView.md#expandable-rows) documentation for more details.
+- For expandable rows, use `treeColumn` to designate your expandable column. `defaultExpanded`, `expandedKeys`, and `onExpandedChange` can be used to set and update your expanded rows. See the [TableView](../components/TableView.md#expandable-rows) documentation for more details.
 
 ### Tabs
 

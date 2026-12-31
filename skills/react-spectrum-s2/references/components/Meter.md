@@ -41,4 +41,4 @@ import {Meter} from '@react-spectrum/s2';
 | `UNSAFE_style` | `CSSProperties | undefined` | — | Sets inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |
 | `value` | `number | undefined` | 0 | The current value (controlled). |
 | `valueLabel` | `ReactNode` | — | The content to display as the value's label (e.g. 1 of 4). |
-| `variant` | `"informative" | "negative" | "notice" | "positive" | undefined` | 'informative' | The [visual style](https://spectrum.adobe.com/page/meter/#-Options) of the Meter. |
+| `variant` | `"informative" | "negative" | "notice" | "positive" | undefined` | 'informative' | The [visual style](https://spectrum.adobe.com/web/rsp/components/meter#component-options) of the Meter. |

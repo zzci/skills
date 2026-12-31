@@ -17,7 +17,7 @@ import {ComboBox, ComboBoxItem} from '@react-spectrum/s2/ComboBox';
 
 ## Content
 
-`ComboBox` follows the [Collection Components API](collections.md?component=ComboBox), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
+`ComboBox` follows the [Collection Components API](../guides/collections.md?component=ComboBox), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
 
 ```tsx
 import {ComboBox, ComboBoxItem} from '@react-spectrum/s2/ComboBox';
@@ -221,7 +221,7 @@ function Example() {
 
 ### Links
 
-Use the `href` prop on a `<ComboBoxItem>` to create a link. See the [getting started guide](getting-started.md) to learn how to integrate with your framework. Link items in a `ComboBox` are not selectable.
+Use the `href` prop on a `<ComboBoxItem>` to create a link. See the [getting started guide](../guides/getting-started.md) to learn how to integrate with your framework. Link items in a `ComboBox` are not selectable.
 
 ```tsx
 import {ComboBox, ComboBoxItem} from '@react-spectrum/s2/ComboBox';
@@ -236,7 +236,7 @@ import {ComboBox, ComboBoxItem} from '@react-spectrum/s2/ComboBox';
 
 ## Selection
 
-Use the `defaultSelectedKey` or `selectedKey` prop to set the selected item. The selected key corresponds to the `id` prop of an item. Items can be disabled with the `isDisabled` prop. See the [selection guide](selection.md?component=ComboBox#single-selection) for more details.
+Use the `defaultSelectedKey` or `selectedKey` prop to set the selected item. The selected key corresponds to the `id` prop of an item. Items can be disabled with the `isDisabled` prop. See the [selection guide](../guides/selection.md?component=ComboBox#single-selection) for more details.
 
 ```tsx
 import {ComboBox, ComboBoxItem, type Key} from '@react-spectrum/s2/ComboBox';
@@ -372,7 +372,7 @@ function ControlledComboBox() {
 
 ## Forms
 
-Use the `name` prop to submit the `id` of the selected item to the server. Set the `isRequired` prop to validate that the user selects a value, or implement custom client or server-side validation. See the [Forms](forms.md) guide to learn more.
+Use the `name` prop to submit the `id` of the selected item to the server. Set the `isRequired` prop to validate that the user selects a value, or implement custom client or server-side validation. See the [Forms](../guides/forms.md) guide to learn more.
 
 ```tsx
 import {ComboBox, ComboBoxItem} from '@react-spectrum/s2/ComboBox';

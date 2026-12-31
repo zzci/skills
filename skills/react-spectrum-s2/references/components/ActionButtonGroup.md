@@ -44,7 +44,7 @@ import Paste from '@react-spectrum/s2/icons/Paste';
 | `density` | `"compact" | "regular" | undefined` | 'regular' | Spacing between the buttons. |
 | `isDisabled` | `boolean | undefined` | — | Whether the group is disabled. |
 | `isJustified` | `boolean | undefined` | — | Whether the buttons should divide the container width equally. |
-| `isQuiet` | `boolean | undefined` | — | Whether the button should be displayed with a [quiet style](https://spectrum.adobe.com/page/action-button/#Quiet). |
+| `isQuiet` | `boolean | undefined` | — | Whether the button should be displayed with a [quiet style](https://spectrum.adobe.com/web/rsp/components/action-button#component-options). |
 | `orientation` | `"horizontal" | "vertical" | undefined` | 'horizontal' | The axis the group should align with. |
 | `size` | `"L" | "M" | "S" | "XL" | "XS" | undefined` | 'M' | Size of the buttons. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |

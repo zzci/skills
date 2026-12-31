@@ -31,14 +31,14 @@ The `render` prop is also useful for rendering link components from client-side 
     <ul style={{paddingLeft: 12}}>
       <li>Always render the expected element type (e.g. if `<button>` is expected, do not render an `<a>`). You will see a warning in development if a mismatch is detected.</li>
       <li>Only render a single root DOM element (no fragments).</li>
-      <li>Always pass the provided props the underlying DOM element, merging with your own props via [mergeProps](mergeProps.md) as needed.</li>
+      <li>Always pass the provided props the underlying DOM element, merging with your own props via [mergeProps](../utilities/mergeProps.md) as needed.</li>
     </ul>
   </Content>
 </InlineAlert>
 
 ## Extending render props
 
-The [styling guide](styling.md#render-props) describes how to use render props to style and render components based on their current state. When building a custom component that wraps a React Aria component, use `composeRenderProps` to extend the `className`, `style`, or `children` while still allowing the user to pass their own value or function. It accepts the value provided by the user (which may itself be a value or a render props function), along with a function to wrap it. The result is a new render props function that receives the component's states.
+The [styling guide](./styling.md#render-props) describes how to use render props to style and render components based on their current state. When building a custom component that wraps a React Aria component, use `composeRenderProps` to extend the `className`, `style`, or `children` while still allowing the user to pass their own value or function. It accepts the value provided by the user (which may itself be a value or a render props function), along with a function to wrap it. The result is a new render props function that receives the component's states.
 
 This example adds a default class name to a custom `Button`, while preserving any `className` the user passes (whether a string or a function):
 
@@ -60,7 +60,7 @@ function MyButton(props: ButtonProps) {
 
 ## Contexts
 
-The React Aria Components API is designed around composition. Components are reused between patterns to build larger composite components. For example, there is no dedicated `NumberFieldIncrementButton` or `SelectPopover` component. Instead, the standalone [Button](Button.md) and [Popover](Popover.md) components are reused within [NumberField](NumberField.md) and [Select](Select.md). This reduces the amount of duplicate styling code you need to write and maintain, and provides powerful composition capabilities you can use in your own components.
+The React Aria Components API is designed around composition. Components are reused between patterns to build larger composite components. For example, there is no dedicated `NumberFieldIncrementButton` or `SelectPopover` component. Instead, the standalone [Button](../components/Button.md) and [Popover](../components/Popover.md) components are reused within [NumberField](../components/NumberField.md) and [Select](../components/Select.md). This reduces the amount of duplicate styling code you need to write and maintain, and provides powerful composition capabilities you can use in your own components.
 
 ```tsx
 <NumberField>
@@ -79,7 +79,7 @@ This architecture also enables you to reuse React Aria Components in your own cu
 
 ### Custom patterns
 
-Each React Aria Component exports a corresponding context that you can use to build your own compositional APIs similar to the built-in components. These accept the component's props as a value. The local component props are merged with the ones passed via context, with the local props taking precedence (see [mergeProps](mergeProps.md)).
+Each React Aria Component exports a corresponding context that you can use to build your own compositional APIs similar to the built-in components. These accept the component's props as a value. The local component props are merged with the ones passed via context, with the local props taking precedence (see [mergeProps](../utilities/mergeProps.md)).
 
 This example shows a `FieldGroup` component that renders a group of text fields. The entire group can be marked as disabled via the `isDisabled` prop, which is passed to all child text fields via the `TextFieldContext` provider.
 
@@ -114,7 +114,7 @@ Any `TextField` component you place inside a `FieldGroup` will automatically rec
 
 ### Slots
 
-Some patterns include multiple instances of the same component, which are distinguished by the `slot` prop. Slots are named children within a component that have separate behaviors and [styles](styling.md#slots). Separate props can be sent to slots by providing an object with keys for each slot name to the component's context provider.
+Some patterns include multiple instances of the same component, which are distinguished by the `slot` prop. Slots are named children within a component that have separate behaviors and [styles](./styling.md#slots). Separate props can be sent to slots by providing an object with keys for each slot name to the component's context provider.
 
 This example shows a `Stepper` component with slots for its increment and decrement buttons.
 
@@ -213,7 +213,7 @@ You can also consume from contexts provided by React Aria Components in your own
 
 #### useContextProps
 
-The `useContextProps` hook merges the local props with the ones provided via context by a parent component. The local props always take precedence over the context values (see [mergeProps](mergeProps.md)). `useContextProps` supports the [slot](#slots) prop to indicate which value to consume from context.
+The `useContextProps` hook merges the local props with the ones provided via context by a parent component. The local props always take precedence over the context values (see [mergeProps](../utilities/mergeProps.md)). `useContextProps` supports the [slot](#slots) prop to indicate which value to consume from context.
 
 ```tsx
 import {LabelContext, type LabelProps} from 'react-aria-components/Label';
@@ -259,7 +259,7 @@ let incrementButtonContext = useSlottedContext(ButtonContext, 'increment');
 
 ### Accessing state
 
-Most React Aria components compose other components in their children to build larger patterns. However, some components are made up of more tightly coupled children. For example, [Calendar](Calendar.md) includes children such as `CalendarGrid` and `CalendarCell` that cannot be used standalone. These components access the state from their parent via context.
+Most React Aria components compose other components in their children to build larger patterns. However, some components are made up of more tightly coupled children. For example, [Calendar](../components/Calendar.md) includes children such as `CalendarGrid` and `CalendarCell` that cannot be used standalone. These components access the state from their parent via context.
 
 You can access the state from a parent component via the same contexts in order to build your own custom children. This example shows a `CalendarValue` component that displays the currently selected date from a calendar as a formatted string.
 

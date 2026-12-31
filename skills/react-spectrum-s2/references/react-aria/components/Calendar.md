@@ -289,7 +289,7 @@ export function CalendarGridHeader() {
 
 ## Value
 
-Use the `value` or `defaultValue` prop to set the date value, using objects in the [@internationalized/date](internationalized/date/.md) package. This library supports parsing date strings in multiple formats, manipulation across international calendar systems, time zones, etc.
+Use the `value` or `defaultValue` prop to set the date value, using objects in the [@internationalized/date](../internationalized/date/index.md) package. This library supports parsing date strings in multiple formats, manipulation across international calendar systems, time zones, etc.
 
 ```tsx
 import {parseDate, getLocalTimeZone} from '@internationalized/date';
@@ -329,7 +329,7 @@ import {Calendar} from 'vanilla-starter/Calendar';
 
 ### Custom calendar systems
 
-`Calendar` also supports custom calendar systems that implement custom business rules, for example a fiscal year calendar that follows a [4-5-4 format](https://nrf.com/resources/4-5-4-calendar), where month ranges don't follow the usual Gregorian calendar. See the [@internationalized/date docs](internationalized/date/Calendar.md#custom-calendars) for an example implementation.
+`Calendar` also supports custom calendar systems that implement custom business rules, for example a fiscal year calendar that follows a [4-5-4 format](https://nrf.com/resources/4-5-4-calendar), where month ranges don't follow the usual Gregorian calendar. See the [@internationalized/date docs](../internationalized/date/Calendar.md#custom-calendars) for an example implementation.
 
 ```tsx
 import type {AnyCalendarDate, Calendar as ICalendar} from '@internationalized/date';
@@ -494,7 +494,7 @@ function Example() {
 
 ### Month and year pickers
 
-Use the `<CalendarMonthPicker>` and `<CalendarYearPicker>` components to allow the user to jump to a different month or year. This example uses the render prop function to render a [Select](Select.md).
+Use the `<CalendarMonthPicker>` and `<CalendarYearPicker>` components to allow the user to jump to a different month or year. This example uses the render prop function to render a [Select](./Select.md).
 
 ```tsx
 import {Calendar, CalendarMonthPicker, CalendarYearPicker} from 'react-aria-components/Calendar';
@@ -658,6 +658,7 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `selectionMode` | `M | undefined` | 'single' | Whether single or multiple selection is enabled. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<CalendarRenderProps<M>> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 | `value` | `CalendarValueType<null, M | T> | undefined` | — | The current value (controlled). |
 | `visibleDuration` | `DateDuration | undefined` | \{ months: 1 } | The amount of days that will be displayed at once. This affects how pagination works. |
@@ -740,6 +741,7 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 |`onWheelCapture`|`React.WheelEventHandler<HTMLTableElement> | undefined`| — |  |
 |`render`|`DOMRenderFunction\<"table", undefined> | undefined`| — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if`<button>`is expected, you cannot render an  `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `style`|`React.CSSProperties | undefined`| — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
+|`suppressHydrationWarning`|`boolean | undefined`| — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 |`translate`|`"no" | "yes" | undefined`| — |  |
 |`weekdayStyle`|`"long" | "narrow" | "short" | undefined\` | 'narrow' | The style of weekday names to display in the calendar grid header, e.g. single letter, abbreviation, or full day name. |
 
@@ -819,6 +821,7 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `onWheelCapture` | `React.WheelEventHandler<HTMLTableSectionElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"thead", undefined> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `style` | `React.CSSProperties | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### CalendarHeaderCell
@@ -898,6 +901,7 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `onWheelCapture` | `React.WheelEventHandler<HTMLTableHeaderCellElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"th", undefined> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `style` | `React.CSSProperties | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### CalendarGridBody
@@ -976,6 +980,7 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `onWheelCapture` | `React.WheelEventHandler<HTMLTableSectionElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"tbody", undefined> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `style` | `React.CSSProperties | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### CalendarCell
@@ -1058,6 +1063,7 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `onWheelCapture` | `React.WheelEventHandler<HTMLTableCellElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"div", CalendarCellRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `style` | `StyleOrFunction<CalendarCellRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### CalendarHeading
@@ -1162,7 +1168,7 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `onAuxClick` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onAuxClickCapture` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onBeforeInput` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
-| `onBeforeInputCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onBeforeInputCapture` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
 | `onBeforeToggle` | `React.ToggleEventHandler<HTMLElement> | undefined` | — |  |
 | `onBlur` | `React.FocusEventHandler<HTMLElement> | undefined` | — |  |
 | `onBlurCapture` | `React.FocusEventHandler<HTMLElement> | undefined` | — |  |
@@ -1170,8 +1176,8 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `onCanPlayCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onCanPlayThrough` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onCanPlayThroughCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
-| `onChange` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onChangeCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onChange` | `React.ChangeEventHandler<HTMLElement, Element> | undefined` | — |  |
+| `onChangeCapture` | `React.ChangeEventHandler<HTMLElement, Element> | undefined` | — |  |
 | `onClick` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onClickCapture` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onCompositionEnd` | `React.CompositionEventHandler<HTMLElement> | undefined` | — |  |
@@ -1218,10 +1224,10 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `onFocusCapture` | `React.FocusEventHandler<HTMLElement> | undefined` | — |  |
 | `onGotPointerCapture` | `React.PointerEventHandler<HTMLElement> | undefined` | — |  |
 | `onGotPointerCaptureCapture` | `React.PointerEventHandler<HTMLElement> | undefined` | — |  |
-| `onInput` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onInputCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onInvalid` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onInvalidCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onInput` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
+| `onInputCapture` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
+| `onInvalid` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
+| `onInvalidCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onKeyDown` | `React.KeyboardEventHandler<HTMLElement> | undefined` | — |  |
 | `onKeyDownCapture` | `React.KeyboardEventHandler<HTMLElement> | undefined` | — |  |
 | `onKeyUp` | `React.KeyboardEventHandler<HTMLElement> | undefined` | — |  |
@@ -1274,8 +1280,8 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `onProgressCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onRateChange` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onRateChangeCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
-| `onReset` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onResetCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onReset` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
+| `onResetCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onScroll` | `React.UIEventHandler<HTMLElement> | undefined` | — |  |
 | `onScrollCapture` | `React.UIEventHandler<HTMLElement> | undefined` | — |  |
 | `onScrollEnd` | `React.UIEventHandler<HTMLElement> | undefined` | — |  |
@@ -1288,8 +1294,8 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `onSelectCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onStalled` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onStalledCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
-| `onSubmit` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onSubmitCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onSubmit` | `React.SubmitEventHandler<HTMLElement> | undefined` | — |  |
+| `onSubmitCapture` | `React.SubmitEventHandler<HTMLElement> | undefined` | — |  |
 | `onSuspend` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onSuspendCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onTimeUpdate` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
@@ -1318,7 +1324,7 @@ import {ChevronLeft, ChevronRight} from 'lucide-react';
 | `onWheel` | `React.WheelEventHandler<HTMLElement> | undefined` | — |  |
 | `onWheelCapture` | `React.WheelEventHandler<HTMLElement> | undefined` | — |  |
 | `part` | `string | undefined` | — |  |
-| `popover` | `"" | "auto" | "manual" | undefined` | — |  |
+| `popover` | `"" | "auto" | "hint" | "manual" | undefined` | — |  |
 | `popoverTarget` | `string | undefined` | — |  |
 | `popoverTargetAction` | `"hide" | "show" | "toggle" | undefined` | — |  |
 | `prefix` | `string | undefined` | — |  |

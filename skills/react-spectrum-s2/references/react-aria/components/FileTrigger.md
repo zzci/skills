@@ -33,7 +33,7 @@ function Example(props) {
 
 ## Custom trigger
 
-`FileTrigger` works with any pressable React Aria component (e.g. [Button](Button.md), [Link](Link.md), etc.). Use the `<Pressable>` component or [usePress](usePress.md) hook to wrap a custom trigger element such as a third party component or DOM element.
+`FileTrigger` works with any pressable React Aria component (e.g. [Button](./Button.md), [Link](./Link.md), etc.). Use the `<Pressable>` component or [usePress](../interactions/usePress.md) hook to wrap a custom trigger element such as a third party component or DOM element.
 
 ```tsx
 "use client"
@@ -145,4 +145,5 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `onTransitionStartCapture` | `React.TransitionEventHandler<HTMLInputElement> | undefined` | — |  |
 | `onWheel` | `React.WheelEventHandler<HTMLInputElement> | undefined` | — |  |
 | `onWheelCapture` | `React.WheelEventHandler<HTMLInputElement> | undefined` | — |  |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |

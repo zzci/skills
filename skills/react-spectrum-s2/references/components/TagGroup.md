@@ -30,7 +30,7 @@ import {TagGroup, Tag} from '@react-spectrum/s2/TagGroup';
 
 ## Content
 
-`TagGroup` follows the [Collection Components API](collections.md?component=TagGroup), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children. Items can be removed via the `onRemove` event.
+`TagGroup` follows the [Collection Components API](../guides/collections.md?component=TagGroup), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children. Items can be removed via the `onRemove` event.
 
 ```tsx
 import {TagGroup, Tag} from '@react-spectrum/s2/TagGroup';
@@ -155,7 +155,7 @@ import {Image} from '@react-spectrum/s2/Image';
 
 ### Links
 
-Use the `href` prop on a `<Tag>` to create a link. See the [getting started guide](getting-started.md) to learn how to integrate with your framework.
+Use the `href` prop on a `<Tag>` to create a link. See the [getting started guide](../guides/getting-started.md) to learn how to integrate with your framework.
 
 ```tsx
 import {TagGroup, Tag} from '@react-spectrum/s2/TagGroup';
@@ -191,7 +191,7 @@ import {Link} from '@react-spectrum/s2/Link';
 
 ## Selection and actions
 
-Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` prop of the items. Items can be disabled with the `isDisabled` prop. See the [selection guide](selection.md?component=TagGroup) for more details.
+Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` prop of the items. Items can be disabled with the `isDisabled` prop. See the [selection guide](../guides/selection.md?component=TagGroup) for more details.
 
 ```tsx
 import {TagGroup, Tag, type Selection} from '@react-spectrum/s2/TagGroup';

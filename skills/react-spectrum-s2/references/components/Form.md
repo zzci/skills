@@ -23,7 +23,7 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 
 ## Submitting data
 
-When using React 19, use the `action` prop to handle form submission. This receives a [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData) object containing the values for each form field. In React 18 or earlier, use the `onSubmit` event instead. See the [Forms](forms.md) guide details about integrating with frameworks.
+When using React 19, use the `action` prop to handle form submission. This receives a [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData) object containing the values for each form field. In React 18 or earlier, use the `onSubmit` event instead. See the [Forms](../guides/forms.md) guide details about integrating with frameworks.
 
 ## React 19 example
 
@@ -74,7 +74,7 @@ import {Button} from '@react-spectrum/s2/Button';
 
 ## Validation
 
-Use validation props on each form field to prevent submission of invalid values. When `validationBehavior="aria"`, form submission will not be prevented and validation will occur as the value is edited instead of on form submission. See the [Forms](forms.md) guide for more details.
+Use validation props on each form field to prevent submission of invalid values. When `validationBehavior="aria"`, form submission will not be prevented and validation will occur as the value is edited instead of on form submission. See the [Forms](../guides/forms.md) guide for more details.
 
 ```tsx
 import {Form} from '@react-spectrum/s2/Form';

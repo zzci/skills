@@ -28,7 +28,7 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 
 ## Content
 
-`TreeView` follows the [Collection Components API](collections.md?component=TreeView), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a recursive function to render the children.
+`TreeView` follows the [Collection Components API](../guides/collections.md?component=TreeView), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a recursive function to render the children.
 
 ```tsx
 import {TreeView, TreeViewItem, TreeViewItemContent, Collection} from '@react-spectrum/s2/TreeView';
@@ -71,7 +71,7 @@ let items = [
 
 ### Slots
 
-`TreeViewItemContent` supports icons, `Text`, [ActionMenu](ActionMenu.md), and [ActionButtonGroup](ActionButtonGroup.md) as children.
+`TreeViewItemContent` supports icons, `Text`, [ActionMenu](./ActionMenu.md), and [ActionButtonGroup](./ActionButtonGroup.md) as children.
 
 ```tsx
 import {TreeView, TreeViewItem, TreeViewItemContent, Collection, Text} from '@react-spectrum/s2/TreeView';
@@ -215,7 +215,7 @@ function AsyncLoadingExample() {
 
 ### Links
 
-Use the `href` prop on a `<TreeItem>` to create a link. See the [getting started guide](getting-started.md) to learn how to integrate with your framework.
+Use the `href` prop on a `<TreeItem>` to create a link. See the [getting started guide](../guides/getting-started.md) to learn how to integrate with your framework.
 
 ```tsx
 import {TreeView, TreeViewItem, TreeViewItemContent} from '@react-spectrum/s2/TreeView';
@@ -281,7 +281,7 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 
 ## Selection and actions
 
-Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` prop of the items. Return an [ActionBar](ActionBar.md) from `renderActionBar` to handle bulk actions, and use `onAction` for item navigation. Items can be disabled with the `isDisabled` prop. See the [selection guide](selection.md?component=Tree) for more details.
+Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` prop of the items. Return an [ActionBar](./ActionBar.md) from `renderActionBar` to handle bulk actions, and use `onAction` for item navigation. Items can be disabled with the `isDisabled` prop. See the [selection guide](../guides/selection.md?component=Tree) for more details.
 
 ```tsx
 import {TreeView, TreeViewItem, TreeViewItemContent, Text, type Selection} from '@react-spectrum/s2/TreeView';
@@ -418,7 +418,9 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 
 ## Drag and drop
 
-TreeView supports drag and drop interactions when the `dragAndDropHooks` prop is provided using the `useDragAndDrop` hook. Users can drop data on the tree as a whole, on individual items, insert new items between existing ones, or reorder items. React Spectrum supports drag and drop via mouse, touch, keyboard, and screen reader interactions. See the [drag and drop guide](dnd.md?component=TreeView) to learn more.
+TreeView supports drag and drop interactions when the `dragAndDropHooks` prop is provided using the `useDragAndDrop` hook. Users can drop data on the tree as a whole, on individual items, insert new items between existing ones, or reorder items. React Spectrum supports drag and drop via mouse, touch, keyboard, and screen reader interactions. See the [drag and drop guide](../guides/dnd.md?component=TreeView) to learn more.
+
+If items contain interactive elements such as text fields, set `pointerDragSource: 'handle'` to [restrict mouse and touch dragging to the drag handle](../guides/dnd.md?component=TreeView#drag-handle). The handle is shown when an item is selected, hovered, or has keyboard focus within it, and is always shown on touch devices.
 
 You can customize the drag preview by passing `DragPreview` or your own custom drag preview element to `useDragAndDrop`'s `renderDragPreview`. `DragPreview` supports leading icons and `Text` with `label` and `description` slots.
 
@@ -549,7 +551,7 @@ function ReorderableTree() {
 | `renderEmptyState` | `((props: TreeEmptyStateRenderProps) => ReactNode) | undefined` | — | Provides content to display when there are no items in the list. |
 | `selectedKeys` | `"all" | Iterable<Key> | undefined` | — | The currently selected keys in the collection (controlled). |
 | `selectionMode` | `SelectionMode | undefined` | — | The type of selection that is allowed in the collection. |
-| `selectionStyle` | `"checkbox" | "highlight" | undefined` | 'checkbox' | How selection should be displayed. For guidance on when to use which option, refer to the [Spectrum](https://spectrum.adobe.com/page/tree-view/#Checkbox-or-highlight-selection-style) page. |
+| `selectionStyle` | `"checkbox" | "highlight" | undefined` | 'checkbox' | How selection should be displayed. For guidance on when to use which option, refer to the [Spectrum](https://spectrum.adobe.com/web/rsp/components/tree-view#component-options) page. |
 | `shouldSelectOnPressUp` | `boolean | undefined` | — | Whether selection should occur on press up instead of press down. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `styles` | `StylesPropWithHeight | undefined` | — | Spectrum-defined styles, returned by the `style()` macro. |
@@ -571,6 +573,9 @@ function ReorderableTree() {
 | `id` | `Key | undefined` | — | The unique id of the tree row. |
 | `isDisabled` | `boolean | undefined` | — | Whether the item is disabled. |
 | `onAction` | `(() => void) | undefined` | — | Handler that is called when a user performs an action on this tree item. The exact user event depends on the collection's `selectionBehavior` prop and the interaction modality. |
+| `onBlur` | `((e: React.FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element loses focus. |
+| `onFocus` | `((e: React.FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element receives focus. |
+| `onFocusChange` | `((isFocused: boolean) => void) | undefined` | — | Handler that is called when the element's focus status changes. |
 | `onHoverChange` | `((isHovering: boolean) => void) | undefined` | — | Handler that is called when the hover state changes. |
 | `onHoverEnd` | `((e: HoverEvent) => void) | undefined` | — | Handler that is called when a hover interaction ends. |
 | `onHoverStart` | `((e: HoverEvent) => void) | undefined` | — | Handler that is called when a hover interaction starts. |
@@ -629,6 +634,7 @@ collection component.
 | `onMove` | `((e: DroppableCollectionReorderEvent) => void) | undefined` | — | Handler that is called when items are moved within the source collection. This handler allows dropping both on or between items, and items may be moved to a different parent item within a tree. |
 | `onReorder` | `((e: DroppableCollectionReorderEvent) => void) | undefined` | — | Handler that is called when items are reordered within the collection. This handler only allows dropping between items, not on items. It does not allow moving items to a different parent item within a tree. |
 | `onRootDrop` | `((e: DroppableCollectionRootDropEvent) => void) | undefined` | — | Handler that is called when external items are dropped on the droppable collection's root. |
+| `pointerDragSource` | `"handle" | "item" | undefined` | 'item' | Whether mouse and touch dragging can start from the entire item or only from its drag handle. Keyboard and screen reader dragging are unaffected. |
 | `renderDragPreview` | `((items: DragItem[]) => JSX.Element | { element: JSX.Element; x: number; y: number; }) | undefined` | — | A function that renders a drag preview, which is shown under the user's cursor while dragging. By default, a copy of the dragged element is rendered. |
 | `shouldAcceptItemDrop` | `((target: ItemDropTarget, types: DragTypes) => boolean) | undefined` | — | A function returning whether a given target in the droppable collection is a valid "on" drop target for the current drag types. |
 

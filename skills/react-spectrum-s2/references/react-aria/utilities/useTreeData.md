@@ -29,7 +29,7 @@ and is automatically updated when items are removed from the tree.
 ## Example
 
 To construct a tree, pass an initial set of items along with functions to get a key for each item, and its children.
-`useTreeData` processes these items into nodes, which you can use to render a [collection component](collections.md).
+`useTreeData` processes these items into nodes, which you can use to render a [collection component](../guides/collections.md).
 Each node has `key`, `value`, and `children` properties.
 
 This example renders a `ListBox` with two sections, each with three child items. It uses the `name` property of each item

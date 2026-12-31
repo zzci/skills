@@ -55,12 +55,12 @@ function Example(props) {
   UNSAFE_style={{marginTop: '2rem'}}
 >
   <Heading>Accessibility</Heading>
-  <Content>Tooltips are not shown on touch screen interactions. Ensure that your UI is usable without tooltips, or use an alternative component such as a [Popover](Popover.md) to show information in an adjacent element.</Content>
+  <Content>Tooltips are not shown on touch screen interactions. Ensure that your UI is usable without tooltips, or use an alternative component such as a [Popover](./Popover.md) to show information in an adjacent element.</Content>
 </InlineAlert>
 
 ## Non-interactive elements
 
-Tooltips must be placed on focusable elements so they are accessible to keyboard and screen reader users. Use [ContextualHelp](ContextualHelp.md) to provide context for non-interactive elements such as plain text or disabled buttons.
+Tooltips must be placed on focusable elements so they are accessible to keyboard and screen reader users. Use [ContextualHelp](./ContextualHelp.md) to provide context for non-interactive elements such as plain text or disabled buttons.
 
 ```tsx
 import {Button} from '@react-spectrum/s2/Button';
@@ -97,7 +97,7 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 | `containerPadding` | `number | undefined` | 12 | The placement padding that should be applied between the element and its surrounding container. |
 | `crossOffset` | `number | undefined` | 0 | The additional offset applied along the cross axis between the element and its anchor element. |
 | `defaultOpen` | `boolean | undefined` | — | Whether the overlay is open by default (uncontrolled). |
-| `delay` | `number | undefined` | 1500 | The delay time for the tooltip to show up. [See guidelines](https://spectrum.adobe.com/page/tooltip/#Immediate-or-delayed-appearance). |
+| `delay` | `number | undefined` | 1500 | The delay time for the tooltip to show up. [See guidelines](https://spectrum.adobe.com/web/rsp/components/tooltip#behaviors). |
 | `isDisabled` | `boolean | undefined` | — | Whether the tooltip should be disabled, independent from the trigger. |
 | `isOpen` | `boolean | undefined` | — | Whether the overlay is open by default (controlled). |
 | `onOpenChange` | `((isOpen: boolean) => void) | undefined` | — | Handler that is called when the overlay's open state changes. |

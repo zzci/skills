@@ -4,7 +4,7 @@ A Time represents a clock time without any date components.
 
 ## Introduction
 
-A `Time` object represents a clock time without any date components. If you need to refer to a time on a specific date, use a [CalendarDateTime](CalendarDateTime.md) or [ZonedDateTime](ZonedDateTime.md) instead.
+A `Time` object represents a clock time without any date components. If you need to refer to a time on a specific date, use a [CalendarDateTime](./CalendarDateTime.md) or [ZonedDateTime](./ZonedDateTime.md) instead.
 
 A `Time` can be created using the constructor. This example creates a time that represents 9:45 AM.
 
@@ -139,7 +139,7 @@ date.toString(); // '09:45:00'
 
 ### To a date and time
 
-A `Time` can be combined with a [CalendarDate](CalendarDate.md) to produce a [CalendarDateTime](CalendarDateTime.md) object using the `toCalendarDateTime` function.
+A `Time` can be combined with a [CalendarDate](./CalendarDate.md) to produce a [CalendarDateTime](./CalendarDateTime.md) object using the `toCalendarDateTime` function.
 
 ```tsx
 import {toCalendarDateTime, CalendarDate} from '@internationalized/date';

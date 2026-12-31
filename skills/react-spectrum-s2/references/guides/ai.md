@@ -25,7 +25,7 @@ npx skills add https://react-spectrum.adobe.com
   <TabPanel id="cursor">
     Click the button to install:
 
-    [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install.md?name=React%20Spectrum%20\(S2\)\&config=eyJjb21tYW5kIjoibnB4IEByZWFjdC1zcGVjdHJ1bS9tY3BAbGF0ZXN0In0%3D)
+    [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=React%20Spectrum%20\(S2\)\&config=eyJjb21tYW5kIjoibnB4IEByZWFjdC1zcGVjdHJ1bS9tY3BAbGF0ZXN0In0%3D)
 
     Or follow Cursor's MCP install [guide](https://cursor.com/docs/context/mcp#installing-mcp-servers) and use the following config:
 
@@ -44,7 +44,7 @@ npx skills add https://react-spectrum.adobe.com
   <TabPanel id="vscode">
     Click the button to install:
 
-    [Add to Visual Studio Code](vscode:mcp/install.md?%7B%22name%22%3A%22React%20Spectrum%20\(S2\)%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22%40react-spectrum%2Fmcp%40latest%22%5D%7D)
+    [Add to Visual Studio Code](vscode:mcp/install?%7B%22name%22%3A%22React%20Spectrum%20\(S2\)%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22%40react-spectrum%2Fmcp%40latest%22%5D%7D)
 
     Or follow VS Code's MCP install [guide](https://code.visualstudio.com/docs/copilot/chat/mcp-servers#_add-an-mcp-server) and use the following config. You can also add the server using the VS Code CLI:
 
@@ -126,4 +126,4 @@ Add the `.md` extension to the URL to get the markdown version of a page. Additi
 
 ## llms.txt
 
-The [llms.txt](llms.txt) file contains a list of all the markdown pages available in the React Spectrum documentation.
+The [llms.txt](../llms.txt) file contains a list of all the markdown pages available in the React Spectrum documentation.

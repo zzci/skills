@@ -107,7 +107,7 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 
 ## Content
 
-`CardView` follows the [Collection Components API](collections.md?component=CardView), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a recursive function to render the children.
+`CardView` follows the [Collection Components API](../guides/collections.md?component=CardView), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a recursive function to render the children.
 
 ```tsx
 import {CardView, AssetCard, CardPreview, Image, Content, Text} from '@react-spectrum/s2/CardView';
@@ -485,7 +485,7 @@ function PhotoCard({item, layout}: {item: Item, layout: string}) {
 
 ### Links
 
-Use the `href` prop on a Card to create a link. See the [getting started guide](getting-started.md) to learn how to integrate with your framework. Link interactions vary depending on the selection behavior.  See the [selection guide](selection.md) for more details.
+Use the `href` prop on a Card to create a link. See the [getting started guide](../guides/getting-started.md) to learn how to integrate with your framework. Link interactions vary depending on the selection behavior.  See the [selection guide](../guides/selection.md) for more details.
 
 ```tsx
 import {CardView, Card, CollectionCardPreview, Image, Content, Text} from '@react-spectrum/s2/CardView';
@@ -839,7 +839,7 @@ import Image from '@react-spectrum/s2/illustrations/gradient/generic1/Image';
 
 ## Selection and actions
 
-Use `selectionMode` to enable single or multiple selection, and `selectedKeys` (matching each card's `id`) to control the selected cards. Return an [ActionBar](ActionBar.md) from `renderActionBar` to handle bulk actions, and use `onAction` for row navigation. Disable cards with `isDisabled`. See the [selection guide](selection.md) for details.
+Use `selectionMode` to enable single or multiple selection, and `selectedKeys` (matching each card's `id`) to control the selected cards. Return an [ActionBar](./ActionBar.md) from `renderActionBar` to handle bulk actions, and use `onAction` for row navigation. Disable cards with `isDisabled`. See the [selection guide](../guides/selection.md) for details.
 
 ```tsx
 'use client';

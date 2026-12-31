@@ -4,7 +4,7 @@ A CalendarDateTime represents a date and time without a time zone, in a specific
 
 ## Introduction
 
-A `CalendarDateTime` object represents a date and time without a time zone, in a specific calendar system such as the Gregorian calendar. Use this type to represent times that occur at the same local time regardless of the time zone, such as the time of New Years Eve fireworks which always occur at midnight. Most times are better stored as a [ZonedDateTime](ZonedDateTime.md).
+A `CalendarDateTime` object represents a date and time without a time zone, in a specific calendar system such as the Gregorian calendar. Use this type to represent times that occur at the same local time regardless of the time zone, such as the time of New Years Eve fireworks which always occur at midnight. Most times are better stored as a [ZonedDateTime](./ZonedDateTime.md).
 
 A `CalendarDateTime` can be created using the constructor. This example creates a date that represents February 3rd, 2022 at 9:15 AM in the Gregorian calendar system.
 
@@ -49,7 +49,7 @@ import {BuddhistCalendar} from '@internationalized/date';
 let date = new CalendarDateTime(new BuddhistCalendar(), 2563, 4, 30, 9, 15);
 ```
 
-See the [Calendar](Calendar.md#implementations) docs for details about the supported calendars.
+See the [Calendar](./Calendar.md#implementations) docs for details about the supported calendars.
 
 ### Eras
 
@@ -200,7 +200,7 @@ date.toString(); // '2022-02-03T09:45:00'
 
 ### To a date or time only
 
-A `CalendarDateTime` can be converted to a [CalendarDate](CalendarDate.md) or [Time](Time.md) object if only one of these components is needed.
+A `CalendarDateTime` can be converted to a [CalendarDate](./CalendarDate.md) or [Time](./Time.md) object if only one of these components is needed.
 
 Use the `toCalendarDate` function to convert a `CalendarDateTime` to a `CalendarDate`.
 

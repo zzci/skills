@@ -129,7 +129,7 @@ import {Input} from 'react-aria-components/Input';
 | `onAuxClick` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onAuxClickCapture` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onBeforeInput` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
-| `onBeforeInputCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onBeforeInputCapture` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
 | `onBeforeToggle` | `React.ToggleEventHandler<HTMLElement> | undefined` | — |  |
 | `onBlur` | `React.FocusEventHandler<HTMLElement> | undefined` | — |  |
 | `onBlurCapture` | `React.FocusEventHandler<HTMLElement> | undefined` | — |  |
@@ -137,8 +137,8 @@ import {Input} from 'react-aria-components/Input';
 | `onCanPlayCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onCanPlayThrough` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onCanPlayThroughCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
-| `onChange` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onChangeCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onChange` | `React.ChangeEventHandler<HTMLElement, Element> | undefined` | — |  |
+| `onChangeCapture` | `React.ChangeEventHandler<HTMLElement, Element> | undefined` | — |  |
 | `onClick` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onClickCapture` | `React.MouseEventHandler<HTMLElement> | undefined` | — |  |
 | `onCompositionEnd` | `React.CompositionEventHandler<HTMLElement> | undefined` | — |  |
@@ -188,10 +188,10 @@ import {Input} from 'react-aria-components/Input';
 | `onHoverChange` | `((isHovering: boolean) => void) | undefined` | — | Handler that is called when the hover state changes. |
 | `onHoverEnd` | `((e: HoverEvent) => void) | undefined` | — | Handler that is called when a hover interaction ends. |
 | `onHoverStart` | `((e: HoverEvent) => void) | undefined` | — | Handler that is called when a hover interaction starts. |
-| `onInput` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onInputCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onInvalid` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onInvalidCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onInput` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
+| `onInputCapture` | `React.InputEventHandler<HTMLElement> | undefined` | — |  |
+| `onInvalid` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
+| `onInvalidCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onKeyDown` | `React.KeyboardEventHandler<HTMLElement> | undefined` | — |  |
 | `onKeyDownCapture` | `React.KeyboardEventHandler<HTMLElement> | undefined` | — |  |
 | `onKeyUp` | `React.KeyboardEventHandler<HTMLElement> | undefined` | — |  |
@@ -244,8 +244,8 @@ import {Input} from 'react-aria-components/Input';
 | `onProgressCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onRateChange` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onRateChangeCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
-| `onReset` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onResetCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onReset` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
+| `onResetCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onScroll` | `React.UIEventHandler<HTMLElement> | undefined` | — |  |
 | `onScrollCapture` | `React.UIEventHandler<HTMLElement> | undefined` | — |  |
 | `onScrollEnd` | `React.UIEventHandler<HTMLElement> | undefined` | — |  |
@@ -258,8 +258,8 @@ import {Input} from 'react-aria-components/Input';
 | `onSelectCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onStalled` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onStalledCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
-| `onSubmit` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
-| `onSubmitCapture` | `React.FormEventHandler<HTMLElement> | undefined` | — |  |
+| `onSubmit` | `React.SubmitEventHandler<HTMLElement> | undefined` | — |  |
+| `onSubmitCapture` | `React.SubmitEventHandler<HTMLElement> | undefined` | — |  |
 | `onSuspend` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onSuspendCapture` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
 | `onTimeUpdate` | `React.ReactEventHandler<HTMLElement> | undefined` | — |  |
@@ -288,7 +288,7 @@ import {Input} from 'react-aria-components/Input';
 | `onWheel` | `React.WheelEventHandler<HTMLElement> | undefined` | — |  |
 | `onWheelCapture` | `React.WheelEventHandler<HTMLElement> | undefined` | — |  |
 | `part` | `string | undefined` | — |  |
-| `popover` | `"" | "auto" | "manual" | undefined` | — |  |
+| `popover` | `"" | "auto" | "hint" | "manual" | undefined` | — |  |
 | `popoverTarget` | `string | undefined` | — |  |
 | `popoverTargetAction` | `"hide" | "show" | "toggle" | undefined` | — |  |
 | `prefix` | `string | undefined` | — |  |

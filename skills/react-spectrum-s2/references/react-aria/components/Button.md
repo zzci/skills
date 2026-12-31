@@ -63,6 +63,7 @@ export function Button(props: ButtonProps) {
   align-items: center;
   justify-content: center;
   gap: var(--spacing-1);
+  flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
 
   > svg {
@@ -121,7 +122,7 @@ export interface ButtonProps extends RACButtonProps {
 
 let button = tv({
   extend: focusRing,
-  base: 'relative inline-flex items-center justify-center gap-2 border border-transparent dark:border-white/10 h-9 box-border px-3.5 py-0 [&:has(>svg:only-child)]:px-0 [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:w-8 font-sans text-sm text-center transition rounded-lg cursor-default [-webkit-tap-highlight-color:transparent]',
+  base: 'relative inline-flex items-center justify-center gap-2 flex-shrink-0 border border-transparent dark:border-white/10 h-9 box-border px-3.5 py-0 [&:has(>svg:only-child)]:px-0 [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:w-8 font-sans text-sm text-center transition rounded-lg cursor-default [-webkit-tap-highlight-color:transparent]',
   variants: {
     variant: {
       primary: 'bg-blue-600 hover:bg-blue-700 pressed:bg-blue-800 text-white',
@@ -197,7 +198,7 @@ export function Button(props: ButtonProps) {
 
 Use the `onPress` prop to handle interactions via mouse, keyboard, and touch. This is similar to `onClick`, but normalized for consistency across browsers, devices, and interaction methods. Read our [blog post](blog/building-a-button-part-1.md) to learn more.
 
-The `onPressStart`, `onPressEnd`, and `onPressChange` events are also emitted as the user interacts with the button. Each of these handlers receives a `PressEvent`, which provides information about the target and interaction method. See [usePress](usePress.md) for more details.
+The `onPressStart`, `onPressEnd`, and `onPressChange` events are also emitted as the user interacts with the button. Each of these handlers receives a `PressEvent`, which provides information about the target and interaction method. See [usePress](../interactions/usePress.md) for more details.
 
 ```tsx
 import {Button} from 'vanilla-starter/Button';
@@ -255,7 +256,7 @@ function PendingButton() {
 
 ## Link buttons
 
-The `Button` component always represents a button semantically. To create a link that visually looks like a button, use the [Link](Link.md) component instead. You can reuse the same styles you apply to the `Button` component on the `Link`.
+The `Button` component always represents a button semantically. To create a link that visually looks like a button, use the [Link](./Link.md) component instead. You can reuse the same styles you apply to the `Button` component on the `Link`.
 
 ```tsx
 import {Link} from 'react-aria-components/Link';
@@ -385,6 +386,7 @@ import {Link} from 'react-aria-components/Link';
 | `render` | `DOMRenderFunction<"button", ButtonRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<ButtonRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 | `type` | `"button" | "reset" | "submit" | undefined` | 'button' | The behavior of the button when used in an HTML form. |
 | `value` | `string | undefined` | — | The value associated with the button's name when it's submitted with the form data. |

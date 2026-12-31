@@ -70,6 +70,7 @@ export function Slider<T extends number | number[]>({
 ```css
 @import './theme.css';
 @import './utilities.css';
+@import './TextField.css';
 
 .react-aria-Slider {
   display: grid;
@@ -81,6 +82,18 @@ export function Slider<T extends number | number[]>({
   font: var(--font-size) system-ui;
   color: var(--text-color);
 
+  &:has(.react-aria-NumberField) {
+    grid-template-areas:
+      'label label'
+      'track input';
+    column-gap: var(--spacing-5);
+    align-items: center;
+
+    .react-aria-Label {
+      margin-bottom: var(--spacing-1);
+    }
+  }
+
   .react-aria-Label {
     grid-area: label;
   }
@@ -88,6 +101,49 @@ export function Slider<T extends number | number[]>({
   .react-aria-SliderOutput {
     grid-area: output;
     font-size: var(--font-size);
+  }
+
+  > .react-aria-NumberField {
+    grid-area: input;
+
+    .react-aria-Input {
+      width: calc(4.5ch + var(--spacing-5));
+      min-height: var(--spacing-7);
+      padding: 0 var(--spacing-2);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+
+      &[data-focused] {
+        outline: 2px solid var(--focus-ring-color);
+        outline-offset: -1px;
+      }
+    }
+  }
+
+  > .react-aria-Group {
+    grid-area: input;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: var(--radius);
+    padding: 0 var(--spacing-2);
+    min-height: var(--spacing-7);
+
+    &[data-focus-within] {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: -1px;
+    }
+
+    .react-aria-Input {
+      width: 3ch;
+      min-height: 0;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
   }
 
   .react-aria-SliderTrack {
@@ -388,6 +444,65 @@ import {VanillaSlider} from '@react-spectrum/s2';
 <VanillaSlider />
 ```
 
+### Editable
+
+Place a [NumberField](./NumberField.md) with `slot="0"` inside `<Slider>` to allow users to type an exact numeric value alongside dragging the thumb.
+
+```tsx
+import {Input, NumberField, Slider, SliderFill, SliderThumb, SliderTrack} from 'react-aria-components';
+import {Label} from 'vanilla-starter/Form';
+import 'vanilla-starter/Slider.css';
+
+<Slider
+  defaultValue={0.5}
+  maxValue={1}
+  step={0.01}
+  formatOptions={{style: 'percent'}}>
+  <Label>Opacity</Label>
+  <SliderTrack>
+    <div className="track inset">
+      <SliderFill />
+    </div>
+    <SliderThumb className="react-aria-SliderThumb indicator" />
+  </SliderTrack>
+  {/*- begin highlight -*/}
+  <NumberField slot="0">
+    <Input className="react-aria-Input inset" />
+  </NumberField>
+  {/*- end highlight -*/}
+</Slider>
+```
+
+For multi-thumb sliders, wrap slotted `<NumberField>`s (`slot="0"`, `slot="1"`, …) inside a `<Group>` to present them as a single range field. Pressing <Keyboard>ArrowRight</Keyboard> or <Keyboard>ArrowLeft</Keyboard> at an input boundary moves focus across thumbs.
+
+```tsx
+import {Group, Input, NumberField, Slider, SliderFill, SliderThumb, SliderTrack} from 'react-aria-components';
+import {Label} from 'vanilla-starter/Form';
+import 'vanilla-starter/Slider.css';
+
+<Slider defaultValue={[25, 75]}>
+  <Label>Range</Label>
+  <SliderTrack>
+    <div className="track inset">
+      <SliderFill />
+    </div>
+    <SliderThumb index={0} aria-label="Minimum" className="react-aria-SliderThumb indicator" />
+    <SliderThumb index={1} aria-label="Maximum" className="react-aria-SliderThumb indicator" />
+  </SliderTrack>
+  {/*- begin highlight -*/}
+  <Group className="react-aria-Group inset">
+    <NumberField slot="0" aria-label="Minimum">
+      <Input />
+    </NumberField>
+    <span aria-hidden="true">–</span>
+    <NumberField slot="1" aria-label="Maximum">
+      <Input />
+    </NumberField>
+  </Group>
+  {/*- end highlight -*/}
+</Slider>
+```
+
 ## Examples
 
 <ExampleList
@@ -408,6 +523,7 @@ import {VanillaSlider} from '@react-spectrum/s2';
       <Label />
     </SliderThumb>
   </SliderTrack>
+  <NumberField slot="0" />
 </Slider>
 ```
 
@@ -502,6 +618,7 @@ import {VanillaSlider} from '@react-spectrum/s2';
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `step` | `number | undefined` | 1 | The slider's step value. |
 | `style` | `StyleOrFunction<SliderRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 | `value` | `T | undefined` | — | The current value (controlled). |
 
@@ -581,6 +698,7 @@ import {VanillaSlider} from '@react-spectrum/s2';
 | `onWheelCapture` | `React.WheelEventHandler<HTMLOutputElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"output", SliderRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `style` | `StyleOrFunction<SliderRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### SliderTrack
@@ -662,6 +780,7 @@ import {VanillaSlider} from '@react-spectrum/s2';
 | `onWheelCapture` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"div", SliderTrackRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `style` | `StyleOrFunction<SliderTrackRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### SliderFill
@@ -744,6 +863,7 @@ import {VanillaSlider} from '@react-spectrum/s2';
 | `onWheelCapture` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"div", SliderFillRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `style` | `StyleOrFunction<SliderFillRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### SliderThumb
@@ -842,4 +962,5 @@ import {VanillaSlider} from '@react-spectrum/s2';
 | `onWheelCapture` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"div", SliderThumbRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `style` | `StyleOrFunction<SliderThumbRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |

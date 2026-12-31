@@ -271,6 +271,7 @@ function DialogContainerExample() {
 | `children` | `((opts: DialogRenderProps) => ReactNode) | ReactNode` | — | Children of the dialog. A function may be provided to access a function to close the dialog. |
 | `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `isDismissible` | `boolean | undefined` | — | Whether the Dialog is dismissible. |
+| `isEntering` | `boolean | undefined` | — | Whether the dialog is currently performing an entry animation. Focus is not moved into the dialog until the animation completes, since moving the screen reader cursor may cause scrolling that interrupts the animation. |
 | `isKeyboardDismissDisabled` | `boolean | undefined` | — | Whether pressing the escape key to close the dialog should be disabled. |
 | `role` | `"alertdialog" | "dialog" | undefined` | 'dialog' | The accessibility role for the dialog. |
 | `size` | `"L" | "M" | "S" | "XL" | undefined` | 'M' | The size of the Dialog. |
@@ -302,7 +303,7 @@ function DialogContainerExample() {
 | `title` | `string` | — | The title of the AlertDialog. |
 | `UNSAFE_className` | `UnsafeClassName | undefined` | — | Sets the CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |
 | `UNSAFE_style` | `CSSProperties | undefined` | — | Sets inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |
-| `variant` | `"confirmation" | "destructive" | "error" | "information" | "warning" | undefined` | 'confirmation' | The [visual style](https://spectrum.adobe.com/page/alert-dialog/#Options) of the AlertDialog. |
+| `variant` | `"confirmation" | "destructive" | "error" | "information" | "warning" | undefined` | 'confirmation' | The [visual style](https://spectrum.adobe.com/web/rsp/components/alert-dialog#component-options) of the AlertDialog. |
 
 ### FullscreenDialog
 
@@ -323,6 +324,7 @@ function DialogContainerExample() {
 | `aria-labelledby` | `string | undefined` | — | Identifies the element (or elements) that labels the current element. |
 | `children` | `((opts: DialogRenderProps) => ReactNode) | ReactNode` | — | Children of the dialog. A function may be provided to access a function to close the dialog. |
 | `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
+| `isEntering` | `boolean | undefined` | — | Whether the dialog is currently performing an entry animation. Focus is not moved into the dialog until the animation completes, since moving the screen reader cursor may cause scrolling that interrupts the animation. |
 | `isKeyboardDismissDisabled` | `boolean | undefined` | — | Whether pressing the escape key to close the dialog should be disabled. |
 | `role` | `"alertdialog" | "dialog" | undefined` | 'dialog' | The accessibility role for the dialog. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
@@ -334,10 +336,10 @@ function DialogContainerExample() {
 ### CustomDialog
 
 ```tsx
-<FullscreenDialog>
+<CustomDialog>
   <Heading slot="title" />
   <CloseButton />
-</FullscreenDialog>
+</CustomDialog>
 ```
 
 | Name | Type | Default | Description |
@@ -349,6 +351,7 @@ function DialogContainerExample() {
 | `children` | `((opts: DialogRenderProps) => ReactNode) | ReactNode` | — | Children of the dialog. A function may be provided to access a function to close the dialog. |
 | `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `isDismissible` | `boolean | undefined` | — | Whether the Dialog is dismissible. |
+| `isEntering` | `boolean | undefined` | — | Whether the dialog is currently performing an entry animation. Focus is not moved into the dialog until the animation completes, since moving the screen reader cursor may cause scrolling that interrupts the animation. |
 | `isKeyboardDismissDisabled` | `boolean | undefined` | — | Whether pressing the escape key to close the dialog should be disabled. |
 | `padding` | `"default" | "none" | undefined` | 'default' | The amount of padding around the contents of the dialog. |
 | `role` | `"alertdialog" | "dialog" | undefined` | 'dialog' | The accessibility role for the dialog. |

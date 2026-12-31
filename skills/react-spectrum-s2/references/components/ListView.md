@@ -27,7 +27,7 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 
 ## Content
 
-`ListView` follows the [Collection Components API](collections.md?component=ListView), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the items prop, and a function to render the children.
+`ListView` follows the [Collection Components API](../guides/collections.md?component=ListView), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the items prop, and a function to render the children.
 
 ```tsx
 import {ListView, ListViewItem} from '@react-spectrum/s2/ListView';
@@ -48,7 +48,7 @@ let files = [
 
 ### Slots
 
-`ListViewItem` supports icons, `Text`, [Image](Image.md), [ActionMenu](ActionMenu.md), and [ActionButtonGroup](ActionButtonGroup.md) as children, and must have a `textValue` prop for accessibility.
+`ListViewItem` supports icons, `Text`, [Image](./Image.md), [ActionMenu](./ActionMenu.md), and [ActionButtonGroup](./ActionButtonGroup.md) as children, and must have a `textValue` prop for accessibility.
 
 ```tsx
 import {ActionButton, Text} from '@react-spectrum/s2/ActionButton';
@@ -168,7 +168,7 @@ function AsyncListView() {
 
 ### Links
 
-Use the `href` prop on a `ListViewItem` to create a link. See the [getting started guide](getting-started.md) to learn how to integrate with your framework. Link interactions vary depending on the selection behavior. See the [selection guide](selection.md) for more details.
+Use the `href` prop on a `ListViewItem` to create a link. See the [getting started guide](../guides/getting-started.md) to learn how to integrate with your framework. Link interactions vary depending on the selection behavior. See the [selection guide](../guides/selection.md) for more details.
 
 ```tsx
 import {ListView, ListViewItem} from '@react-spectrum/s2/ListView';
@@ -216,7 +216,7 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 
 ## Selection and actions
 
-Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` prop of the items. The `onAction` event handles item actions. Items can be disabled with the `isDisabled` prop. See the [selection guide](selection.md?component=ListView) for more details.
+Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` prop of the items. The `onAction` event handles item actions. Items can be disabled with the `isDisabled` prop. See the [selection guide](../guides/selection.md?component=ListView) for more details.
 
 ```tsx
 import {ListView, ListViewItem, type Selection} from '@react-spectrum/s2/ListView';
@@ -269,7 +269,7 @@ function Example(props) {
 
 ### Navigation
 
-Use the `hasChildItems` prop on `ListViewItem` to display a chevron indicator, signaling that an item can be navigated into. Combine with `onAction` and [Breadcrumbs](Breadcrumbs.md) to build a drill-down navigation pattern.
+Use the `hasChildItems` prop on `ListViewItem` to display a chevron indicator, signaling that an item can be navigated into. Combine with `onAction` and [Breadcrumbs](./Breadcrumbs.md) to build a drill-down navigation pattern.
 
 ```tsx
 import {Breadcrumbs, Breadcrumb} from '@react-spectrum/s2/Breadcrumbs';
@@ -390,7 +390,9 @@ let documents = [
 
 ## Drag and drop
 
-ListView supports drag and drop interactions when the `dragAndDropHooks` prop is provided using the `useDragAndDrop` hook. Users can drop data on the list as a whole, on individual items, insert new items between existing ones, or reorder items. See the [drag and drop guide](dnd.md?component=ListView) to learn more.
+ListView supports drag and drop interactions when the `dragAndDropHooks` prop is provided using the `useDragAndDrop` hook. Users can drop data on the list as a whole, on individual items, insert new items between existing ones, or reorder items. See the [drag and drop guide](../guides/dnd.md?component=ListView) to learn more.
+
+If items contain interactive elements such as text fields, set `pointerDragSource: 'handle'` to [restrict mouse and touch dragging to the drag handle](../guides/dnd.md?component=ListView#drag-handle). The handle is shown when an item is selected, hovered, or has keyboard focus within it, and is always shown on touch devices.
 
 You can customize the drag preview by passing `DragPreview` or your own custom drag preview element to `useDragAndDrop`'s `renderDragPreview`. `DragPreview` supports leading icons and `Text` with `label` and `description` slots.
 
@@ -514,6 +516,9 @@ function ReorderableList() {
 | `id` | `Key | undefined` | — | The unique id of the item. |
 | `isDisabled` | `boolean | undefined` | — | Whether the item is disabled. |
 | `onAction` | `(() => void) | undefined` | — | Handler that is called when a user performs an action on the item. The exact user event depends on the collection's `selectionBehavior` prop and the interaction modality. |
+| `onBlur` | `((e: FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element loses focus. |
+| `onFocus` | `((e: FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element receives focus. |
+| `onFocusChange` | `((isFocused: boolean) => void) | undefined` | — | Handler that is called when the element's focus status changes. |
 | `onHoverChange` | `((isHovering: boolean) => void) | undefined` | — | Handler that is called when the hover state changes. |
 | `onHoverEnd` | `((e: HoverEvent) => void) | undefined` | — | Handler that is called when a hover interaction ends. |
 | `onHoverStart` | `((e: HoverEvent) => void) | undefined` | — | Handler that is called when a hover interaction starts. |
@@ -559,6 +564,7 @@ collection component.
 | `onMove` | `((e: DroppableCollectionReorderEvent) => void) | undefined` | — | Handler that is called when items are moved within the source collection. This handler allows dropping both on or between items, and items may be moved to a different parent item within a tree. |
 | `onReorder` | `((e: DroppableCollectionReorderEvent) => void) | undefined` | — | Handler that is called when items are reordered within the collection. This handler only allows dropping between items, not on items. It does not allow moving items to a different parent item within a tree. |
 | `onRootDrop` | `((e: DroppableCollectionRootDropEvent) => void) | undefined` | — | Handler that is called when external items are dropped on the droppable collection's root. |
+| `pointerDragSource` | `"handle" | "item" | undefined` | 'item' | Whether mouse and touch dragging can start from the entire item or only from its drag handle. Keyboard and screen reader dragging are unaffected. |
 | `renderDragPreview` | `((items: DragItem[]) => JSX.Element | { element: JSX.Element; x: number; y: number; }) | undefined` | — | A function that renders a drag preview, which is shown under the user's cursor while dragging. By default, a copy of the dragged element is rendered. |
 | `shouldAcceptItemDrop` | `((target: ItemDropTarget, types: DragTypes) => boolean) | undefined` | — | A function returning whether a given target in the droppable collection is a valid "on" drop target for the current drag types. |
 

@@ -196,25 +196,6 @@ export function Modal(props: ModalOverlayProps) {
 
 ```
 
-## Sheet
-
-Overlays such as trays, drawers, and sheets can be built using a `Modal` with custom entry and exit animations.
-
-```tsx
-import {DialogTrigger} from 'react-aria-components/Modal';
-import {Sheet, Heading} from 'vanilla-starter/Sheet';
-import {Button} from 'vanilla-starter/Button';
-
-<DialogTrigger>
-  <Button>Open sheet</Button>
-  <Sheet>
-    <Heading slot="title">Notice</Heading>
-    <p>This is a modal with a custom modal overlay.</p>
-    <Button slot="close">Close</Button>
-  </Sheet>
-</DialogTrigger>
-```
-
 ## Controlled
 
 Use the `isOpen` prop to show a modal programmatically or mount in a different part of the JSX tree (e.g. outside a menu).
@@ -250,7 +231,7 @@ function Example() {
 
 ## Custom trigger
 
-`DialogTrigger` works with any pressable React Aria component (e.g. [Button](Button.md), [Link](Link.md), etc.). Use the `<Pressable>` component or [usePress](usePress.md) hook to wrap a custom trigger element such as a third party component or DOM element.
+`DialogTrigger` works with any pressable React Aria component (e.g. [Button](./Button.md), [Link](./Link.md), etc.). Use the `<Pressable>` component or [usePress](../interactions/usePress.md) hook to wrap a custom trigger element such as a third party component or DOM element.
 
 ```tsx
 "use client"
@@ -286,12 +267,40 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 ));
 ```
 
-## Examples
+## Restoring focus
 
-<ExampleList
-  tag="modal"
-  pages={props.pages}
-/>
+By default, a modal restores focus to the trigger element when it closes. Use the `restoreFocus` prop to restore focus to a specific `ref` instead, or pass a function to choose a target dynamically. See [FocusScope](../interactions/FocusScope.md#restoring-focus) for more details.
+
+```tsx
+import {useRef} from 'react';
+import {DialogTrigger} from 'react-aria-components/Modal';
+import {Modal} from 'vanilla-starter/Modal';
+import {Dialog, Heading} from 'vanilla-starter/Dialog';
+import {TextField} from 'vanilla-starter/TextField';
+import {Button} from 'vanilla-starter/Button';
+
+function Example() {
+  let inputRef = useRef<HTMLInputElement>(null);
+
+  return (
+    <div style={{display: 'flex', gap: 8, alignItems: 'end'}}>
+      <TextField label="Name" placeholder="Enter your name" inputRef={inputRef} />
+      <DialogTrigger>
+        <Button>Help</Button>
+        {/*- begin highlight -*/}
+        <Modal isDismissable restoreFocus={inputRef}>
+        {/*- end highlight -*/}
+          <Dialog>
+            <Heading slot="title">Help</Heading>
+            <p>Closing this dialog will restore focus to the Name field.</p>
+            <Button slot="close">Close</Button>
+          </Dialog>
+        </Modal>
+      </DialogTrigger>
+    </div>
+  );
+}
+```
 
 ## API
 
@@ -351,6 +360,8 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `onContextMenuCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onDoubleClick` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onDoubleClickCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onEnter` | `((element: HTMLElement) => void | Promise<void>) | undefined` | — | Callback when the modal starts entering. Return a promise to indicate when the entry animation has completed. |
+| `onExit` | `((element: HTMLElement) => void | Promise<void>) | undefined` | — | Callback when the modal starts exiting. Return a promise to indicate when the exit animation has completed. |
 | `onGotPointerCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onGotPointerCaptureCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onLostPointerCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -403,9 +414,11 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `onWheel` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onWheelCapture` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"div", ModalRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
+| `restoreFocus` | `((details: { modality: Modality | null; defaultTarget: FocusableElement | null; }) => FocusableElement | null) | RefObject<FocusableElement | null> | undefined` | — | Where focus goes when the modal closes. By default, focus returns to the element that was focused when the modal opened. Pass a ref or a function to choose another element, for example when that element was removed while the modal was open. A function receives the current interaction modality and the element focus is about to return to by default, or `null` if there is none. |
 | `shouldCloseOnInteractOutside` | `((element: Element) => boolean) | undefined` | — | When user interacts with the argument element outside of the overlay ref, return true if onClose should be called.  This gives you a chance to filter out interaction with elements that should not dismiss the overlay. By default, onClose will always be called on interaction outside the overlay ref. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<ModalRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### Dialog
@@ -422,6 +435,7 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `hidden` | `boolean | undefined` | — |  |
 | `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `inert` | `boolean | undefined` | — |  |
+| `isEntering` | `boolean | undefined` | — | Whether the dialog is currently performing an entry animation. Focus is not moved into the dialog until the animation completes, since moving the screen reader cursor may cause scrolling that interrupts the animation. |
 | `lang` | `string | undefined` | — |  |
 | `onAnimationEnd` | `React.AnimationEventHandler<HTMLElement> | undefined` | — |  |
 | `onAnimationEndCapture` | `React.AnimationEventHandler<HTMLElement> | undefined` | — |  |
@@ -491,4 +505,5 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `role` | `"alertdialog" | "dialog" | undefined` | 'dialog' | The accessibility role for the dialog. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `React.CSSProperties | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |

@@ -72,7 +72,7 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 
 ## Content
 
-`TableView` follows the [Collection Components API](collections.md?component=Table), accepting both static and dynamic collections.
+`TableView` follows the [Collection Components API](../guides/collections.md?component=Table), accepting both static and dynamic collections.
 In this example, both the columns and the rows are provided to the table via a render function, enabling the user to hide and show columns and add additional rows.
 
 ```tsx
@@ -285,7 +285,7 @@ function AsyncSortTable() {
 
 ### Links
 
-Use the `href` prop on a Row to create a link. See the [getting started guide](getting-started.md) to learn how to integrate with your framework. Link interactions vary depending on the selection behavior.  See the [selection guide](selection.md) for more details.
+Use the `href` prop on a Row to create a link. See the [getting started guide](../guides/getting-started.md) to learn how to integrate with your framework. Link interactions vary depending on the selection behavior.  See the [selection guide](../guides/selection.md) for more details.
 
 ```tsx
 import {TableView, TableHeader, Column, TableBody, Row, Cell} from '@react-spectrum/s2/TableView';
@@ -423,7 +423,7 @@ function TableWithDividers() {
 
 ### Column menus
 
-Use the `menuItems` prop to add custom menu items to a Column. See the [Menu](Menu.md) docs for more details.
+Use the `menuItems` prop to add custom menu items to a Column. See the [Menu](./Menu.md) docs for more details.
 
 ```tsx
 import {TableView, TableHeader, Column, TableBody, Row, Cell} from '@react-spectrum/s2/TableView';
@@ -614,7 +614,7 @@ export default function EditableTable(props) {
 
 ## Selection and actions
 
-Use `selectionMode` to enable single or multiple selection, and `selectedKeys` (matching each row's `id`) to control the selected rows. Return an [ActionBar](ActionBar.md) from `renderActionBar` to handle bulk actions, and use `onAction` for row navigation. Disable rows with `isDisabled`. See the [selection guide](selection.md) for details.
+Use `selectionMode` to enable single or multiple selection, and `selectedKeys` (matching each row's `id`) to control the selected rows. Return an [ActionBar](./ActionBar.md) from `renderActionBar` to handle bulk actions, and use `onAction` for row navigation. Disable rows with `isDisabled`. See the [selection guide](../guides/selection.md) for details.
 
 ```tsx
 import {TableView, TableHeader, Column, TableBody, Row, Cell, type Selection} from '@react-spectrum/s2/TableView';
@@ -928,7 +928,9 @@ let files = [
 
 ## Drag and drop
 
-Table supports drag and drop interactions when the `dragAndDropHooks` prop is provided using the `useDragAndDrop` hook. Users can drop data on the table as a whole, on individual rows, insert new rows between existing ones, or reorder rows. See the [drag and drop guide](dnd.md?component=TableView) to learn more.
+Table supports drag and drop interactions when the `dragAndDropHooks` prop is provided using the `useDragAndDrop` hook. Users can drop data on the table as a whole, on individual rows, insert new rows between existing ones, or reorder rows. See the [drag and drop guide](../guides/dnd.md?component=TableView) to learn more.
+
+If rows contain interactive elements such as text fields, set `pointerDragSource: 'handle'` to [restrict mouse and touch dragging to the drag handle](../guides/dnd.md?component=TableView#drag-handle). The handle is shown when an item is selected, hovered, or has keyboard focus within it, and is always shown on touch devices.
 
 You can customize the drag preview by passing `DragPreview` or your own custom drag preview element to `useDragAndDrop`'s `renderDragPreview`. `DragPreview` supports leading icons and `Text` with `label` and `description` slots.
 
@@ -1142,12 +1144,15 @@ function ReorderableTable() {
 | `onAnimationStartCapture` | `React.AnimationEventHandler<HTMLTableRowElement> | undefined` | — |  |
 | `onAuxClick` | `React.MouseEventHandler<HTMLTableRowElement> | undefined` | — |  |
 | `onAuxClickCapture` | `React.MouseEventHandler<HTMLTableRowElement> | undefined` | — |  |
+| `onBlur` | `((e: React.FocusEvent<HTMLDivElement | HTMLTableRowElement, Element>) => void) | undefined` | — | Handler that is called when the element loses focus. |
 | `onClick` | `((e: React.MouseEvent<FocusableElement>) => void) | undefined` | — | **Not recommended – use `onPress` instead.** `onClick` is an alias for `onPress` provided for compatibility with other libraries. `onPress` provides additional event details for non-mouse interactions. |
 | `onClickCapture` | `React.MouseEventHandler<HTMLTableRowElement> | undefined` | — |  |
 | `onContextMenu` | `React.MouseEventHandler<HTMLTableRowElement> | undefined` | — |  |
 | `onContextMenuCapture` | `React.MouseEventHandler<HTMLTableRowElement> | undefined` | — |  |
 | `onDoubleClick` | `React.MouseEventHandler<HTMLTableRowElement> | undefined` | — |  |
 | `onDoubleClickCapture` | `React.MouseEventHandler<HTMLTableRowElement> | undefined` | — |  |
+| `onFocus` | `((e: React.FocusEvent<HTMLDivElement | HTMLTableRowElement, Element>) => void) | undefined` | — | Handler that is called when the element receives focus. |
+| `onFocusChange` | `((isFocused: boolean) => void) | undefined` | — | Handler that is called when the element's focus status changes. |
 | `onGotPointerCapture` | `React.PointerEventHandler<HTMLTableRowElement> | undefined` | — |  |
 | `onGotPointerCaptureCapture` | `React.PointerEventHandler<HTMLTableRowElement> | undefined` | — |  |
 | `onLostPointerCapture` | `React.PointerEventHandler<HTMLTableRowElement> | undefined` | — |  |
@@ -1202,6 +1207,7 @@ function ReorderableTable() {
 | `referrerPolicy` | `React.HTMLAttributeReferrerPolicy | undefined` | — | How much of the referrer to send when following the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#referrerpolicy). |
 | `rel` | `string | undefined` | — | The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel). |
 | `routerOptions` | `undefined` | — | Options for the configured client side router. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `target` | `React.HTMLAttributeAnchorTarget | undefined` | — | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 | `textValue` | `string | undefined` | — | A string representation of the row's contents, used for features like typeahead. |
 | `translate` | `"no" | "yes" | undefined` | — |  |
@@ -1281,6 +1287,7 @@ collection component.
 | `onMove` | `((e: DroppableCollectionReorderEvent) => void) | undefined` | — | Handler that is called when items are moved within the source collection. This handler allows dropping both on or between items, and items may be moved to a different parent item within a tree. |
 | `onReorder` | `((e: DroppableCollectionReorderEvent) => void) | undefined` | — | Handler that is called when items are reordered within the collection. This handler only allows dropping between items, not on items. It does not allow moving items to a different parent item within a tree. |
 | `onRootDrop` | `((e: DroppableCollectionRootDropEvent) => void) | undefined` | — | Handler that is called when external items are dropped on the droppable collection's root. |
+| `pointerDragSource` | `"handle" | "item" | undefined` | 'item' | Whether mouse and touch dragging can start from the entire item or only from its drag handle. Keyboard and screen reader dragging are unaffected. |
 | `renderDragPreview` | `((items: DragItem[]) => JSX.Element | { element: JSX.Element; x: number; y: number; }) | undefined` | — | A function that renders a drag preview, which is shown under the user's cursor while dragging. By default, a copy of the dragged element is rendered. |
 | `shouldAcceptItemDrop` | `((target: ItemDropTarget, types: DragTypes) => boolean) | undefined` | — | A function returning whether a given target in the droppable collection is a valid "on" drop target for the current drag types. |
 

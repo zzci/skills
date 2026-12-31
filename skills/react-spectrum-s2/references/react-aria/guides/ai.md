@@ -25,7 +25,7 @@ npx skills add https://react-aria.adobe.com
   <TabPanel id="cursor">
     Click the button to install:
 
-    [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install.md?name=React%20Aria\&config=eyJjb21tYW5kIjoibnB4IEByZWFjdC1hcmlhL21jcEBsYXRlc3QifQ%3D%3D)
+    [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=React%20Aria\&config=eyJjb21tYW5kIjoibnB4IEByZWFjdC1hcmlhL21jcEBsYXRlc3QifQ%3D%3D)
 
     Or follow Cursor's MCP install [guide](https://cursor.com/docs/context/mcp#installing-mcp-servers) and use the following config:
 
@@ -44,7 +44,7 @@ npx skills add https://react-aria.adobe.com
   <TabPanel id="vscode">
     Click the button to install:
 
-    [Add to Visual Studio Code](vscode:mcp/install.md?%7B%22name%22%3A%22React%20Aria%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22%40react-aria%2Fmcp%40latest%22%5D%7D)
+    [Add to Visual Studio Code](vscode:mcp/install?%7B%22name%22%3A%22React%20Aria%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22%40react-aria%2Fmcp%40latest%22%5D%7D)
 
     Or follow VS Code's MCP install [guide](https://code.visualstudio.com/docs/copilot/chat/mcp-servers#_add-an-mcp-server) and use the following config. You can also add the server using the VS Code CLI:
 
@@ -67,7 +67,7 @@ npx skills add https://react-aria.adobe.com
   <TabPanel id="claude-desktop">
     Click the button to add to Claude Desktop:
 
-    [Add to Claude Desktop](claude://claude.ai/directory/connectors/ant.dir.gh.adobe.react-aria.md)
+    [Add to Claude Desktop](claude://claude.ai/directory/connectors/ant.dir.gh.adobe.react-aria)
   </TabPanel>
 
   <TabPanel id="claude-code">
@@ -126,4 +126,4 @@ Add the `.md` extension to the URL to get the markdown version of a page. Additi
 
 ## llms.txt
 
-The [llms.txt](llms.txt) file contains a list of all the markdown pages available in the React Aria documentation.
+The [llms.txt](../llms.txt) file contains a list of all the markdown pages available in the React Aria documentation.

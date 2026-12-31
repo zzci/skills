@@ -114,4 +114,4 @@ function PendingButton() {
 | `UNSAFE_className` | `UnsafeClassName | undefined` | — | Sets the CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |
 | `UNSAFE_style` | `CSSProperties | undefined` | — | Sets inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |
 | `value` | `string | undefined` | — | The value associated with the button's name when it's submitted with the form data. |
-| `variant` | `"accent" | "genai" | "negative" | "premium" | "primary" | "secondary" | undefined` | 'primary' | The [visual style](https://spectrum.adobe.com/page/button/#Options) of the button. |
+| `variant` | `"accent" | "genai" | "negative" | "premium" | "primary" | "secondary" | undefined` | 'primary' | The [visual style](https://spectrum.adobe.com/web/rsp/components/button#component-options) of the button. |

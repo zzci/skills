@@ -187,7 +187,7 @@ function Example() {
 
 ## Forms
 
-Use the `name` prop to submit the selected checkboxes to the server. Set the `isRequired` prop on the `<CheckboxGroup>` to validate the user selects at least one checkbox, or on individual checkboxes. See the [Forms](forms.md) guide to learn more.
+Use the `name` prop to submit the selected checkboxes to the server. Set the `isRequired` prop on the `<CheckboxGroup>` to validate the user selects at least one checkbox, or on individual checkboxes. See the [Forms](../guides/forms.md) guide to learn more.
 
 ```tsx
 import {CheckboxGroup} from 'vanilla-starter/CheckboxGroup';

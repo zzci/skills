@@ -10,7 +10,7 @@ import {Calendar} from '@react-spectrum/s2/Calendar';
 
 ## Value
 
-Use the `value` or `defaultValue` prop to set the date value, using objects in the [@internationalized/date](react-aria:internationalized/date/.md) package. This library supports parsing date strings in multiple formats, manipulation across international calendar systems, time zones, etc.
+Use the `value` or `defaultValue` prop to set the date value, using objects in the [@internationalized/date](https://react-aria.adobe.com/internationalized/date/) package. This library supports parsing date strings in multiple formats, manipulation across international calendar systems, time zones, etc.
 
 ```tsx
 import {parseDate, getLocalTimeZone} from '@internationalized/date';
@@ -48,7 +48,7 @@ import {parseDate} from '@internationalized/date';
 
 ### Custom calendar systems
 
-`Calendar` also supports custom calendar systems that implement custom business rules, for example a fiscal year calendar that follows a [4-5-4 format](https://nrf.com/resources/4-5-4-calendar), where month ranges don't follow the usual Gregorian calendar. See the [@internationalized/date docs](react-aria:internationalized/date/Calendar.md#custom-calendars) for an example implementation.
+`Calendar` also supports custom calendar systems that implement custom business rules, for example a fiscal year calendar that follows a [4-5-4 format](https://nrf.com/resources/4-5-4-calendar), where month ranges don't follow the usual Gregorian calendar. See the [@internationalized/date docs](https://react-aria.adobe.com/internationalized/date/Calendar) for an example implementation.
 
 ```tsx
 import type {AnyCalendarDate, Calendar as ICalendar} from '@internationalized/date';

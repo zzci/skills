@@ -45,7 +45,7 @@ import Settings from '@react-spectrum/s2/illustrations/gradient/generic1/GearSet
 
 ## Content
 
-`TabList` follows the [Collection Components API](collections.md?component=Tabs), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
+`TabList` follows the [Collection Components API](../guides/collections.md?component=Tabs), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
 
 ```tsx
 import {Tabs, TabList, Tab, TabPanel, Collection} from '@react-spectrum/s2/Tabs';
@@ -194,7 +194,7 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 
 ## Selection
 
-Use the `defaultSelectedKey` or `selectedKey` prop to set the selected tab. The selected key corresponds to the `id` prop of a `<Tab>`. Tabs can be disabled with the `isDisabled` prop. See the [selection guide](selection.md?component=Tabs#single-selection) for more details.
+Use the `defaultSelectedKey` or `selectedKey` prop to set the selected tab. The selected key corresponds to the `id` prop of a `<Tab>`. Tabs can be disabled with the `isDisabled` prop. See the [selection guide](../guides/selection.md?component=Tabs#single-selection) for more details.
 
 ```tsx
 import {Tabs, TabList, Tab, TabPanel, type Key} from '@react-spectrum/s2/Tabs';
@@ -280,6 +280,7 @@ function Example() {
 | `onSelectionChange` | `((key: Key) => void) | undefined` | — | Handler that is called when the selection changes. |
 | `orientation` | `Orientation | undefined` | 'horizontal' | The orientation of the tabs. |
 | `selectedKey` | `Key | undefined` | — | The currently selected key in the collection (controlled). |
+| `shouldFocusWrap` | `boolean | undefined` | true | Whether focus should wrap around when the end/start is reached. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `styles` | `StylesPropWithHeight | undefined` | — | Spectrum-defined styles, returned by the `style()` macro. |
 | `UNSAFE_className` | `UnsafeClassName | undefined` | — | Sets the CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |

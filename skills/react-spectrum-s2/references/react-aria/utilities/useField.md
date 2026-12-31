@@ -9,7 +9,7 @@ The `useField` hook associates a form control with a label, and an optional desc
 
 By default, `useField` assumes that the label is a native HTML `<label>` element. However, if you are labeling a non-native form element, be sure to use an element other than a `<label>` and set the `labelElementType` prop appropriately.
 
-**Note**: Many other React Aria hooks such as [useTextField](TextField/useTextField.md), [useSelect](Select/useSelect.md), and [useComboBox](ComboBox/useComboBox.md) already include support for description and error message elements. If you're using one of those hooks, there's no need to use `useField`.
+**Note**: Many other React Aria hooks such as [useTextField](../components/TextField/useTextField.md), [useSelect](../components/Select/useSelect.md), and [useComboBox](../components/ComboBox/useComboBox.md) already include support for description and error message elements. If you're using one of those hooks, there's no need to use `useField`.
 
 ## Example
 

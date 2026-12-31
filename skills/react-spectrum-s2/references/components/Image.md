@@ -13,7 +13,7 @@ import {style} from '@react-spectrum/s2/style' with {type: 'macro'};
 
 ## Conditional sources
 
-Set the `src` prop to an array of objects describing conditional images, e.g. media queries or image formats. These accept the same props as the \<[source](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source)> HTML element, as well as `colorScheme` to conditionally render images based on the [Provider](Provider.md) color scheme.
+Set the `src` prop to an array of objects describing conditional images, e.g. media queries or image formats. These accept the same props as the \<[source](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source)> HTML element, as well as `colorScheme` to conditionally render images based on the [Provider](./Provider.md) color scheme.
 
 ```tsx
 import {Image} from '@react-spectrum/s2/Image';

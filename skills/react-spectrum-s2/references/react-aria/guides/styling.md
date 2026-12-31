@@ -36,7 +36,7 @@ React Aria exposes UI states such as pressed, hovered, and selected using data a
 }
 ```
 
-React Aria includes states such as `data-hovered` and `data-pressed` which are similar to CSS pseudo classes such as `:hover` and `:active`, but work consistently between mouse, touch, and keyboard modalities. You can read more about this in our [blog post series](blog/building-a-button-part-1.md) and our [Interactions](quality.md#interactions) overview.
+React Aria includes states such as `data-hovered` and `data-pressed` which are similar to CSS pseudo classes such as `:hover` and `:active`, but work consistently between mouse, touch, and keyboard modalities. You can read more about this in our [blog post series](blog/building-a-button-part-1.md) and our [Interactions](./quality.md#interactions) overview.
 
 ## Render props
 
@@ -71,7 +71,7 @@ Render props also let you modify the default values provided by React Aria via t
 
 ## Slots
 
-Some patterns include multiple instances of the same component, for example the increment and decrement buttons in a [NumberField](NumberField.md). These are distinguished by the `slot` prop, which can also be used in CSS for styling purposes.
+Some patterns include multiple instances of the same component, for example the increment and decrement buttons in a [NumberField](../components/NumberField.md). These are distinguished by the `slot` prop, which can also be used in CSS for styling purposes.
 
 ```tsx
 <NumberField>
@@ -104,7 +104,7 @@ Some patterns include multiple instances of the same component, for example the 
 
 ## CSS variables
 
-Some components provide CSS variables that you can use in your styling code. For example, [Popover](Popover.md) provides a `--trigger-width` variable, which can be used to make the width of the popover match the width of its trigger.
+Some components provide CSS variables that you can use in your styling code. For example, [Popover](../components/Popover.md) provides a `--trigger-width` variable, which can be used to make the width of the popover match the width of its trigger.
 
 ```css
 .react-aria-Popover {
@@ -210,6 +210,70 @@ Non-boolean states follow the `{name}-{value}` pattern. For example, an element 
 ### Modifier prefix
 
 By default, all modifiers are unprefixed (e.g. `disabled:`), and generate CSS that automatically handles both React Aria Components and native CSS pseudo classes when the names conflict. If you prefer, you can optionally prefix all React Aria Components modifiers with a string of your choice.
+
+<Disclosure
+  size="S"
+  isQuiet
+>
+  <DisclosureTitle>Mapping of all states and their corresponding Tailwind classes</DisclosureTitle>
+
+  <DisclosurePanel>
+    | State | Tailwind class |
+    | ------ | ------ |
+    | `data-allows-removing` | `allows-removing:` |
+    | `data-allows-sorting` | `allows-sorting:` |
+    | `data-allows-dragging` | `allows-dragging:` |
+    | `data-has-submenu` | `has-submenu:` |
+    | `data-has-child-items` | `has-child-items:` |
+    | `data-open` | `open:` |
+    | `data-expanded` | `expanded:` |
+    | `data-entering` | `entering:` |
+    | `data-exiting` | `exiting:` |
+    | `data-indeterminate` | `indeterminate:` |
+    | `data-placeholder` | `placeholder-shown:` |
+    | `data-current` | `current:` |
+    | `data-required` | `required:` |
+    | `data-unavailable` | `unavailable:` |
+    | `data-invalid` | `invalid:` |
+    | `data-readonly` | `read-only:` |
+    | `data-outside-month` | `outside-month:` |
+    | `data-outside-visible-range` | `outside-visible-range:` |
+    | `data-pending` | `pending:` |
+    | `data-empty` | `empty:` |
+    | `data-focus-within` | `focus-within:` |
+    | `data-hovered` | `hover:` |
+    | `data-focused` | `focus:` |
+    | `data-focus-visible` | `focus-visible:` |
+    | `data-pressed` | `pressed:` |
+    | `data-active` | `active:` |
+    | `data-selected` | `selected:` |
+    | `data-selection-start` | `selection-start:` |
+    | `data-selection-end` | `selection-end:` |
+    | `data-dragging` | `dragging:` |
+    | `data-drop-target` | `drop-target:` |
+    | `data-resizing` | `resizing:` |
+    | `data-disabled` | `disabled:` |
+    | `data-placement="left"` | `placement-left:` |
+    | `data-placement="right"` | `placement-right:` |
+    | `data-placement="top"` | `placement-top:` |
+    | `data-placement="bottom"` | `placement-bottom:` |
+    | `data-type="literal"` | `type-literal:` |
+    | `data-type="year"` | `type-year:` |
+    | `data-type="month"` | `type-month:` |
+    | `data-type="day"` | `type-day:` |
+    | `data-layout="grid"` | `layout-grid:` |
+    | `data-layout="stack"` | `layout-stack:` |
+    | `data-orientation="horizontal"` | `orientation-horizontal:` |
+    | `data-orientation="vertical"` | `orientation-vertical:` |
+    | `data-selection-mode="single"` | `selection-single:` |
+    | `data-selection-mode="multiple"` | `selection-multiple:` |
+    | `data-resizable-direction="right"` | `resizable-right:` |
+    | `data-resizable-direction="left"` | `resizable-left:` |
+    | `data-resizable-direction="both"` | `resizable-both:` |
+    | `data-sort-direction="ascending"` | `sort-ascending:` |
+    | `data-sort-direction="descending"` | `sort-descending:` |
+  </DisclosurePanel>
+</Disclosure>
 
 ```css
 @plugin "tailwindcss-react-aria-components" { prefix: rac };

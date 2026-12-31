@@ -22,6 +22,7 @@ import {LinkButton} from '@react-spectrum/s2/LinkButton';
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
+| `aria-current` | `boolean | "true" | "false" | "date" | "location" | "page" | "step" | "time" | undefined` | — | Indicates whether this element represents the current item within a container or set of related elements. |
 | `aria-describedby` | `string | undefined` | — | Identifies the element (or elements) that describes the object. |
 | `aria-details` | `string | undefined` | — | Identifies the element (or elements) that provide a detailed, extended description for the object. |
 | `aria-label` | `string | undefined` | — | Defines a string value that labels the current element. |
@@ -58,4 +59,4 @@ import {LinkButton} from '@react-spectrum/s2/LinkButton';
 | `target` | `HTMLAttributeAnchorTarget | undefined` | — | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 | `UNSAFE_className` | `UnsafeClassName | undefined` | — | Sets the CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |
 | `UNSAFE_style` | `CSSProperties | undefined` | — | Sets inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |
-| `variant` | `"accent" | "genai" | "negative" | "premium" | "primary" | "secondary" | undefined` | 'primary' | The [visual style](https://spectrum.adobe.com/page/button/#Options) of the button. |
+| `variant` | `"accent" | "genai" | "negative" | "premium" | "primary" | "secondary" | undefined` | 'primary' | The [visual style](https://spectrum.adobe.com/web/rsp/components/button#component-options) of the button. |

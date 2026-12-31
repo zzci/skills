@@ -187,6 +187,7 @@ function Example() {
 | `onWheel` | `WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onWheelCapture` | `WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `placement` | `ToastPlacement | undefined` | 'bottom' | Placement of the toast container on the page. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### ToastQueue

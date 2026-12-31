@@ -61,7 +61,7 @@ import Paste from '@react-spectrum/s2/icons/Paste';
 | `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `isDisabled` | `boolean | undefined` | — | Whether the button is disabled. |
 | `isOpen` | `boolean | undefined` | — | Whether the overlay is open by default (controlled). |
-| `isQuiet` | `boolean | undefined` | — | Whether the button should be displayed with a [quiet style](https://spectrum.adobe.com/page/action-button/#Quiet). |
+| `isQuiet` | `boolean | undefined` | — | Whether the button should be displayed with a [quiet style](https://spectrum.adobe.com/web/rsp/components/action-button#component-options). |
 | `items` | `Iterable<T> | undefined` | — | Item objects in the collection. |
 | `menuSize` | `"L" | "M" | "S" | "XL" | undefined` | 'M' | The size of the Menu. |
 | `onAction` | `((key: Key, value: T) => void) | undefined` | — | Handler that is called when an item is selected. |

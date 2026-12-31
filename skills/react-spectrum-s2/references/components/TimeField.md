@@ -11,7 +11,7 @@ import {TimeField} from '@react-spectrum/s2/TimeField';
 
 ## Value
 
-Use the `value` or `defaultValue` prop to set the time value, using objects in the [@internationalized/date](react-aria:internationalized/date/.md) package. `TimeField` accepts plain [Time](react-aria:internationalized/date/Time.md), [CalendarDateTime](react-aria:internationalized/date/CalendarDateTime.md), or [ZonedDateTime](react-aria:internationalized/date/ZonedDateTime.md), but only displays the time.
+Use the `value` or `defaultValue` prop to set the time value, using objects in the [@internationalized/date](https://react-aria.adobe.com/internationalized/date/) package. `TimeField` accepts plain [Time](https://react-aria.adobe.com/internationalized/date/Time), [CalendarDateTime](https://react-aria.adobe.com/internationalized/date/CalendarDateTime), or [ZonedDateTime](https://react-aria.adobe.com/internationalized/date/ZonedDateTime), but only displays the time.
 
 ```tsx
 import {Time} from '@internationalized/date';
@@ -48,7 +48,7 @@ import {TimeField} from '@react-spectrum/s2/TimeField';
 
 ## Forms
 
-Use the `name` prop to submit the selected date to the server as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) string. Set the `isRequired`, `minValue`, or `maxValue` props to validate the value, or implement custom client or server-side validation. See the [Forms](forms.md) guide to learn more.
+Use the `name` prop to submit the selected date to the server as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) string. Set the `isRequired`, `minValue`, or `maxValue` props to validate the value, or implement custom client or server-side validation. See the [Forms](../guides/forms.md) guide to learn more.
 
 ```tsx
 import {Time} from '@internationalized/date';

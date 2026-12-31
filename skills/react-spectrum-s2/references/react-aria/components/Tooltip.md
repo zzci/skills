@@ -245,12 +245,12 @@ function Example(props) {
   UNSAFE_style={{marginTop: '2rem'}}
 >
   <Heading>Accessibility</Heading>
-  <Content>Tooltips are not shown on touch screen interactions. Ensure that your UI is usable without tooltips, or use an alternative component such as a [PreviewTrigger](PreviewTrigger.md) or a [Popover](Popover.md) to show information in an adjacent element.</Content>
+  <Content>Tooltips are not shown on touch screen interactions. Ensure that your UI is usable without tooltips, or use an alternative component such as a [PreviewTrigger](./PreviewTrigger.md) or a [Popover](./Popover.md) to show information in an adjacent element.</Content>
 </InlineAlert>
 
 ## Custom trigger
 
-`TooltipTrigger` works with any focusable React Aria component (e.g. [Button](Button.md), [Link](Link.md), etc.). Use the `<Focusable>` component to wrap a custom trigger element such as a third party component or DOM element.
+`TooltipTrigger` works with any focusable React Aria component (e.g. [Button](./Button.md), [Link](./Link.md), etc.). Use the `<Focusable>` component to wrap a custom trigger element such as a third party component or DOM element.
 
 ```tsx
 "use client"
@@ -278,7 +278,7 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 ));
 ```
 
-[DialogTrigger](Modal.md#custom-trigger) or [MenuTrigger](Menu.md#custom-trigger) with a `<Pressable>` trigger also works with `TooltipTrigger`. All `<Pressable>` elements are already focusable, so there's no need to wrap them in `<Focusable>`.
+[DialogTrigger](./Modal.md#custom-trigger) or [MenuTrigger](./Menu.md#custom-trigger) with a `<Pressable>` trigger also works with `TooltipTrigger`. All `<Pressable>` elements are already focusable, so there's no need to wrap them in `<Focusable>`.
 
 ## API
 
@@ -384,6 +384,7 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `render` | `DOMRenderFunction<"div", TooltipRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `shouldFlip` | `boolean | undefined` | true | Whether the element should flip its orientation (e.g. top to bottom or left to right) when there is insufficient room for it to render completely. |
 | `style` | `StyleOrFunction<TooltipRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 | `triggerRef` | `RefObject<Element | null> | undefined` | — | The ref for the element which the tooltip positions itself with respect to. When used within a TooltipTrigger this is set automatically. It is only required when used standalone. |
 
@@ -486,7 +487,7 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `onAuxClick` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onAuxClickCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onBeforeInput` | `React.InputEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onBeforeInputCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onBeforeInputCapture` | `React.InputEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onBeforeToggle` | `React.ToggleEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onBlur` | `React.FocusEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onBlurCapture` | `React.FocusEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -494,8 +495,8 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `onCanPlayCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onCanPlayThrough` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onCanPlayThroughCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onChange` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onChangeCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onChange` | `React.ChangeEventHandler<HTMLDivElement, Element> | undefined` | — |  |
+| `onChangeCapture` | `React.ChangeEventHandler<HTMLDivElement, Element> | undefined` | — |  |
 | `onClick` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onClickCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onCompositionEnd` | `React.CompositionEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -542,10 +543,10 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `onFocusCapture` | `React.FocusEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onGotPointerCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onGotPointerCaptureCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onInput` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onInputCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onInvalid` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onInvalidCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onInput` | `React.InputEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onInputCapture` | `React.InputEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onInvalid` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onInvalidCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onKeyDown` | `React.KeyboardEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onKeyDownCapture` | `React.KeyboardEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onKeyUp` | `React.KeyboardEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -598,8 +599,8 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `onProgressCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onRateChange` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onRateChangeCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onReset` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onResetCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onReset` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onResetCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onScroll` | `React.UIEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onScrollCapture` | `React.UIEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onScrollEnd` | `React.UIEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -612,8 +613,8 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `onSelectCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onStalled` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onStalledCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onSubmit` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
-| `onSubmitCapture` | `React.FormEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onSubmit` | `React.SubmitEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onSubmitCapture` | `React.SubmitEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onSuspend` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onSuspendCapture` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onTimeUpdate` | `React.ReactEventHandler<HTMLDivElement> | undefined` | — |  |
@@ -642,7 +643,7 @@ const CustomTrigger = React.forwardRef((props, ref) => (
 | `onWheel` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onWheelCapture` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `part` | `string | undefined` | — |  |
-| `popover` | `"" | "auto" | "manual" | undefined` | — |  |
+| `popover` | `"" | "auto" | "hint" | "manual" | undefined` | — |  |
 | `popoverTarget` | `string | undefined` | — |  |
 | `popoverTargetAction` | `"hide" | "show" | "toggle" | undefined` | — |  |
 | `prefix` | `string | undefined` | — |  |

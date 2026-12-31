@@ -54,7 +54,7 @@ function Example() {
 
 ## Forms
 
-Use the `name` prop to submit the text value to the server. Set the `isRequired`, `minLength`, or `maxLength` props to validate the value, or implement custom client or server-side validation. See the [Forms](forms.md) guide to learn more.
+Use the `name` prop to submit the text value to the server. Set the `isRequired`, `minLength`, or `maxLength` props to validate the value, or implement custom client or server-side validation. See the [Forms](../guides/forms.md) guide to learn more.
 
 ```tsx
 import {TextArea} from '@react-spectrum/s2/TextArea';
@@ -185,7 +185,7 @@ function Example(props) {
 | `onAuxClick` | `React.MouseEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onAuxClickCapture` | `React.MouseEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onBeforeInput` | `React.InputEventHandler<HTMLTextAreaElement> | undefined` | — |  |
-| `onBeforeInputCapture` | `React.FormEventHandler<HTMLTextAreaElement> | undefined` | — |  |
+| `onBeforeInputCapture` | `React.InputEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onBeforeToggle` | `React.ToggleEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onBlur` | `React.FocusEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onBlurCapture` | `React.FocusEventHandler<HTMLTextAreaElement> | undefined` | — |  |
@@ -194,7 +194,7 @@ function Example(props) {
 | `onCanPlayThrough` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onCanPlayThroughCapture` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onChange` | `React.ChangeEventHandler<HTMLTextAreaElement> | undefined` | — |  |
-| `onChangeCapture` | `React.FormEventHandler<HTMLTextAreaElement> | undefined` | — |  |
+| `onChangeCapture` | `React.ChangeEventHandler<HTMLTextAreaElement, Element> | undefined` | — |  |
 | `onClick` | `React.MouseEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onClickCapture` | `React.MouseEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onCompositionEnd` | `React.CompositionEventHandler<HTMLTextAreaElement> | undefined` | — |  |
@@ -244,10 +244,10 @@ function Example(props) {
 | `onHoverChange` | `((isHovering: boolean) => void) | undefined` | — | Handler that is called when the hover state changes. |
 | `onHoverEnd` | `((e: HoverEvent) => void) | undefined` | — | Handler that is called when a hover interaction ends. |
 | `onHoverStart` | `((e: HoverEvent) => void) | undefined` | — | Handler that is called when a hover interaction starts. |
-| `onInput` | `React.FormEventHandler<HTMLTextAreaElement> | undefined` | — |  |
-| `onInputCapture` | `React.FormEventHandler<HTMLTextAreaElement> | undefined` | — |  |
-| `onInvalid` | `React.FormEventHandler<HTMLTextAreaElement> | undefined` | — |  |
-| `onInvalidCapture` | `React.FormEventHandler<HTMLTextAreaElement> | undefined` | — |  |
+| `onInput` | `React.InputEventHandler<HTMLTextAreaElement> | undefined` | — |  |
+| `onInputCapture` | `React.InputEventHandler<HTMLTextAreaElement> | undefined` | — |  |
+| `onInvalid` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
+| `onInvalidCapture` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onKeyDown` | `React.KeyboardEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onKeyDownCapture` | `React.KeyboardEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onKeyUp` | `React.KeyboardEventHandler<HTMLTextAreaElement> | undefined` | — |  |
@@ -300,8 +300,8 @@ function Example(props) {
 | `onProgressCapture` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onRateChange` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onRateChangeCapture` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
-| `onReset` | `React.FormEventHandler<HTMLTextAreaElement> | undefined` | — |  |
-| `onResetCapture` | `React.FormEventHandler<HTMLTextAreaElement> | undefined` | — |  |
+| `onReset` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
+| `onResetCapture` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onScroll` | `React.UIEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onScrollCapture` | `React.UIEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onScrollEnd` | `React.UIEventHandler<HTMLTextAreaElement> | undefined` | — |  |
@@ -314,8 +314,8 @@ function Example(props) {
 | `onSelectCapture` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onStalled` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onStalledCapture` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
-| `onSubmit` | `React.FormEventHandler<HTMLTextAreaElement> | undefined` | — |  |
-| `onSubmitCapture` | `React.FormEventHandler<HTMLTextAreaElement> | undefined` | — |  |
+| `onSubmit` | `React.SubmitEventHandler<HTMLTextAreaElement> | undefined` | — |  |
+| `onSubmitCapture` | `React.SubmitEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onSuspend` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onSuspendCapture` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `onTimeUpdate` | `React.ReactEventHandler<HTMLTextAreaElement> | undefined` | — |  |
@@ -345,7 +345,7 @@ function Example(props) {
 | `onWheelCapture` | `React.WheelEventHandler<HTMLTextAreaElement> | undefined` | — |  |
 | `part` | `string | undefined` | — |  |
 | `placeholder` | `string | undefined` | — |  |
-| `popover` | `"" | "auto" | "manual" | undefined` | — |  |
+| `popover` | `"" | "auto" | "hint" | "manual" | undefined` | — |  |
 | `popoverTarget` | `string | undefined` | — |  |
 | `popoverTargetAction` | `"hide" | "show" | "toggle" | undefined` | — |  |
 | `prefix` | `string | undefined` | — |  |

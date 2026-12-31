@@ -6,7 +6,7 @@ React Aria collection components support drag and drop with mouse and touch inte
 
 Drag and drop allows a user to move data between two locations. The initial location is referred to as a **drag source**, and the final location is referred to as a **drop target**. The dragged data consists of one or more **drag items**, each of which contains data such as text, files, or application-specific objects. These are shown in a **drag preview** under the user's cursor.
 
-Drag and drop is implemented using the `useDragAndDrop` hook. The result of this function is passed into components that support drag and drop, such as [ListBox](ListBox.md), [GridList](GridList.md), [Tree](Tree.md), and [Table](Table.md).
+Drag and drop is implemented using the `useDragAndDrop` hook. The result of this function is passed into components that support drag and drop, such as [ListBox](../components/ListBox.md), [GridList](../components/GridList.md), [Tree](../components/Tree.md), and [Table](../components/Table.md).
 
 ## Drag source
 
@@ -97,6 +97,37 @@ function DraggableCOMPONENT() {
     border-radius: var(--radius-sm);
   }
 }
+```
+
+## Drag handle
+
+By default, mouse and touch users can start a drag from anywhere within an item. When items contain interactive elements such as text fields, set `pointerDragSource` to `"handle"` to restrict mouse and touch dragging to the drag handle, rendered with `<Button slot="drag">`. This leaves text selection and other pointer interactions within the rest of the item untouched. Keyboard and screen reader drag and drop via the drag button is unaffected. This option is supported by GridList, Tree, and Table.
+
+## GridList example
+
+```tsx
+import {useDragAndDrop} from 'react-aria-components/useDragAndDrop';
+import {PokemonCOMPONENT, Pokemon} from './PokemonCOMPONENT';
+import {DroppableCOMPONENT} from './DroppableCOMPONENT';
+
+function DraggableCOMPONENT() {
+  let {dragAndDropHooks} = useDragAndDrop({
+    getItems(keys, items: Pokemon[]) {
+      return items.map(item => ({
+        'text/plain': item.name,
+        'pokemon': JSON.stringify(item)
+      }));
+    },
+    pointerDragSource: 'handle'
+  });
+
+  return <PokemonCOMPONENT dragAndDropHooks={dragAndDropHooks} />;
+}
+
+<div style={{display: 'flex', gap: 12, flexWrap: 'wrap', width: '100%', justifyContent: 'center'}}>
+  <DraggableCOMPONENT />
+  <DroppableCOMPONENT />
+</div>
 ```
 
 ## Drop items
@@ -269,7 +300,7 @@ function DroppableTree() {
 
 ## Drop positions
 
-Collection components such as [ListBox](ListBox.md), [Table](Table.md), [Tree](Tree.md), and [GridList](GridList.md) support multiple **drop positions**.
+Collection components such as [ListBox](../components/ListBox.md), [Table](../components/Table.md), [Tree](../components/Tree.md), and [GridList](../components/GridList.md) support multiple **drop positions**.
 
 - The `"root"` drop position allows dropping on the collection as a whole.
 - The `"on"` drop position allows dropping on individual collection items, such as a folder within a list.
@@ -428,7 +459,7 @@ function DroppableCOMPONENT() {
 
 ### Reordering items
 
-Use the `onReorder` event to enable reordering items. For components with hierarchy like [Tree](Tree.md), this only allows reordering within the same level. Use `onMove` to allow moving items between levels.
+Use the `onReorder` event to enable reordering items. For components with hierarchy like [Tree](../components/Tree.md), this only allows reordering within the same level. Use `onMove` to allow moving items between levels.
 
 ## ListBox example
 
@@ -789,7 +820,7 @@ While drag and drop has historically been mostly limited to mouse and touchscree
 
 Users can press <Keyboard>Enter</Keyboard> on a draggable element to enter drag and drop mode. Then, they can press <Keyboard>Tab</Keyboard> to cycle between the drop targets that accept the dragged data, and <Keyboard>Enter</Keyboard> to drop. <Keyboard>Escape</Keyboard> cancels a drag. Touch screen reader users can also drag by double tapping to activate drag and drop mode, swiping between drop targets, and double tapping again to drop. Screen reader announcements are included to help guide the user through this process.
 
-Collection components such as [GridList](GridList.md) and [Table](Table.md) are treated as a single drop target, so that users can easily tab past them to get to the next drop target. Within a droppable collection, keys such as <Keyboard>ArrowDown</Keyboard> and <Keyboard>ArrowUp</Keyboard> can be used to select a **drop position**, such as on an item, or between items.
+Collection components such as [GridList](../components/GridList.md) and [Table](../components/Table.md) are treated as a single drop target, so that users can easily tab past them to get to the next drop target. Within a droppable collection, keys such as <Keyboard>ArrowDown</Keyboard> and <Keyboard>ArrowUp</Keyboard> can be used to select a **drop position**, such as on an item, or between items.
 
 Draggable elements can sometimes have conflicting keyboard interactions, such as selection. These are handled by adding an explicit **drag affordance**. Keyboard and screen reader users can focus this element, and use it to initiate drag and drop for the parent item. In addition, this has the added benefit of making drag and drop more discoverable.
 
@@ -854,6 +885,7 @@ collection component.
 | `onMove` | `((e: DroppableCollectionReorderEvent) => void) | undefined` | — | Handler that is called when items are moved within the source collection. This handler allows dropping both on or between items, and items may be moved to a different parent item within a tree. |
 | `onReorder` | `((e: DroppableCollectionReorderEvent) => void) | undefined` | — | Handler that is called when items are reordered within the collection. This handler only allows dropping between items, not on items. It does not allow moving items to a different parent item within a tree. |
 | `onRootDrop` | `((e: DroppableCollectionRootDropEvent) => void) | undefined` | — | Handler that is called when external items are dropped on the droppable collection's root. |
+| `pointerDragSource` | `"handle" | "item" | undefined` | 'item' | Controls where mouse and touch dragging can start. `'item'` allows dragging from anywhere on an item. `'handle'` restricts dragging to the drag handle, enabling interactive content such as text fields within draggable items. Keyboard and screen reader dragging are unaffected. |
 | `renderDragPreview` | `((items: DragItem[]) => JSX.Element | { element: JSX.Element; x: number; y: number; }) | undefined` | — | A function that renders a drag preview, which is shown under the user's cursor while dragging. By default, a copy of the dragged element is rendered. |
 | `renderDropIndicator` | `((target: DropTarget) => JSX.Element) | undefined` | — | A function that renders a drop indicator element between two items in a collection. This should render a `<DropIndicator>` element. If this function is not provided, a default DropIndicator is provided. |
 | `shouldAcceptItemDrop` | `((target: ItemDropTarget, types: DragTypes) => boolean) | undefined` | — | A function returning whether a given target in the droppable collection is a valid "on" drop target for the current drag types. |

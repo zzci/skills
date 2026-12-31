@@ -48,7 +48,7 @@ behavior where focus events do not bubble. This is similar to
 the [:focus](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus) pseudo class
 in CSS.
 
-To handle focus events on descendants of an element, see [useFocusWithin](useFocusWithin.md).
+To handle focus events on descendants of an element, see [useFocusWithin](./useFocusWithin.md).
 
 ## API
 

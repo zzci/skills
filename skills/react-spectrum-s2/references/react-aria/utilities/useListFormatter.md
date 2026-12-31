@@ -14,7 +14,7 @@ information on formatting options.
 ## Example
 
 This example joins a list of values into a single localized string for two locales: USA, and Spain. Two instances of the `List` component are rendered,
-using the [I18nProvider](I18nProvider.md) to specify the locale to display.
+using the [I18nProvider](./I18nProvider.md) to specify the locale to display.
 
 ```tsx
 'use client';

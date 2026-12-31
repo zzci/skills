@@ -14,7 +14,7 @@ information on formatting options.
 ## Example
 
 This example displays a currency value for two locales: USA, and Germany. Two instances of the `Currency` component are rendered,
-using the [I18nProvider](I18nProvider.md) to specify the locale to display.
+using the [I18nProvider](./I18nProvider.md) to specify the locale to display.
 
 ```tsx
 'use client';

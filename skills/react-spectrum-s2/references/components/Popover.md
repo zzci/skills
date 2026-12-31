@@ -116,7 +116,7 @@ function Example() {
 | `containerPadding` | `number | undefined` | 12 | The placement padding that should be applied between the element and its surrounding container. |
 | `crossOffset` | `number | undefined` | 0 | The additional offset applied along the cross axis between the element and its anchor element. |
 | `defaultOpen` | `boolean | undefined` | — | Whether the overlay is open by default (uncontrolled). |
-| `getTargetRect` | `((target: Element) => DOMRect | undefined) | null | undefined` | target.getBoundingClientRect() | Overrides the target element's bounding rectangle. Useful for positioning relative to a specific point such as the mouse cursor (e.g. context menus) or text selection. |
+| `getTargetRect` | `((target: Element) => DOMRectReadOnly | undefined) | null | undefined` | target.getBoundingClientRect() | Overrides the target element's bounding rectangle. Useful for positioning relative to a specific point such as the mouse cursor (e.g. context menus) or text selection. |
 | `hideArrow` | `boolean | undefined` | false | Whether a popover's arrow should be hidden. |
 | `isEntering` | `boolean | undefined` | — | Whether the popover is currently performing an entry animation. |
 | `isExiting` | `boolean | undefined` | — | Whether the popover is currently performing an exit animation. |

@@ -56,7 +56,7 @@ function Example() {
 
 ## Forms
 
-Use the `name` prop to submit the selected radio to the server. Set the `isRequired` prop to validate that the user selects an option, or implement custom client or server-side validation. See the [Forms](forms.md) guide to learn more.
+Use the `name` prop to submit the selected radio to the server. Set the `isRequired` prop to validate that the user selects an option, or implement custom client or server-side validation. See the [Forms](../guides/forms.md) guide to learn more.
 
 ```tsx
 import {RadioGroup, Radio} from '@react-spectrum/s2/RadioGroup';
@@ -144,7 +144,7 @@ function Example(props) {
 | `children` | `React.ReactNode` | — | The label for the element. |
 | `description` | `React.ReactNode` | — | A description for the field. Provides a hint such as specific requirements for what to choose. |
 | `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
-| `inputRef` | `RefObject<HTMLInputElement | null> | undefined` | — | A ref for the HTML input element. |
+| `inputRef` | `React.Ref<HTMLInputElement | null> | undefined` | — | A ref for the HTML input element. |
 | `isDisabled` | `boolean | undefined` | — | Whether the radio button is disabled or not. Shows that a selection exists, but is not available in that circumstance. |
 | `onBlur` | `((e: React.FocusEvent<Element>) => void) | undefined` | — | Handler that is called when the element loses focus. |
 | `onFocus` | `((e: React.FocusEvent<Element>) => void) | undefined` | — | Handler that is called when the element receives focus. |

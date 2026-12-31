@@ -68,6 +68,7 @@ Focus containment must be enabled from a component rendered *inside* the [\<Over
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `isDismissable` | `boolean | undefined` | false | Whether to close the modal when the user interacts outside it. |
+| `isEntering` | `boolean | undefined` | — | Whether the modal is currently performing an entry animation. Content outside the modal is not hidden from assistive technology until the animation completes, so that the screen reader cursor is not forced into the modal before it is ready. |
 | `isKeyboardDismissDisabled` | `boolean | undefined` | false | Whether pressing the escape key to close the modal should be disabled. |
 | `shouldCloseOnInteractOutside` | `((element: Element) => boolean) | undefined` | — | When user interacts with the argument element outside of the overlay ref, return true if onClose should be called.  This gives you a chance to filter out interaction with elements that should not dismiss the overlay. By default, onClose will always be called on interaction outside the overlay ref. |
 

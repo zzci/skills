@@ -13,7 +13,7 @@ import {TokenizingFieldValue} from './TokenizingFieldValue';
   
   defaultValue={TokenizingFieldValue.tokenize(
     'This example automatically tokenizes #hashtags and @usernames in the text.',
-    /(?<=\s|^)[#@]\S+(?=\s)/g
+    /(?<=[\s\u200B]|^)[#@][^\s\u200B]+(?=[\s\u200B])/g
   )}>
   {segment => <Token>{segment.text}</Token>}
 </TokenField>
@@ -214,7 +214,7 @@ import {TokenizingFieldValue} from './TokenizingFieldValue';
   
   defaultValue={TokenizingFieldValue.tokenize(
     'This example automatically tokenizes #hashtags and @usernames in the text.',
-    /(?<=\s|^)[#@]\S+(?=\s)/g
+    /(?<=[\s\u200B]|^)[#@][^\s\u200B]+(?=[\s\u200B])/g
   )}>
   {segment => <Token>{segment.text}</Token>}
 </TokenField>
@@ -448,7 +448,7 @@ import {TokenizingFieldValue} from './TokenizingFieldValue';
   allowsNewlines
   defaultValue={TokenizingFieldValue.tokenize(
     'This example automatically tokenizes #hashtags and @usernames in the text.',
-    /(?<=\s|^)[#@]\S+(?=\s)/g
+    /(?<=[\s\u200B]|^)[#@][^\s\u200B]+(?=[\s\u200B])/g
   )}
   label="Message">
   {segment => <Token>{segment.text}</Token>}
@@ -457,7 +457,7 @@ import {TokenizingFieldValue} from './TokenizingFieldValue';
 
 ## Autocomplete
 
-Combine `TokenField` with [Autocomplete](Autocomplete.md) to provide inline completions such as @mentions and slash commands. Use `TokenFieldValue.findText` to locate the anchor character, and `tokenFieldPositionToDOMRange` to position a [Popover](Popover.md) relative to the filter text.
+Combine `TokenField` with [Autocomplete](./Autocomplete.md) to provide inline completions such as @mentions and slash commands. Use `TokenFieldValue.findText` to locate the anchor character, and `tokenFieldPositionToDOMRange` to position a [Popover](./Popover.md) relative to the filter text.
 
 ```tsx
 import {Autocomplete} from 'react-aria-components/Autocomplete';
@@ -737,7 +737,7 @@ function Example() {
 
 ## ComboBox
 
-Use `TokenField` as the input for a [ComboBox](ComboBox.md) to build a multi-select field with tokens. Synchronize the `TokenFieldValue` with the ComboBox `value` and `inputValue` props using a custom segment list class.
+Use `TokenField` as the input for a [ComboBox](./ComboBox.md) to build a multi-select field with tokens. Synchronize the `TokenFieldValue` with the ComboBox `value` and `inputValue` props using a custom segment list class.
 
 ```tsx
 import {ComboBox} from 'react-aria-components/ComboBox';
@@ -915,6 +915,7 @@ function Example() {
 | `role` | `"combobox" | "searchbox" | "textbox" | undefined` | 'textbox' | The accessibility role of the token field. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<TokenFieldRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 | `value` | `T | undefined` | — | The current value (controlled). |
 
@@ -999,6 +1000,7 @@ function Example() {
 | `render` | `DOMRenderFunction<"div", TokenInputRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<TokenInputRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### Token
@@ -1077,6 +1079,7 @@ function Example() {
 | `onWheelCapture` | `React.WheelEventHandler<HTMLSpanElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"span", TokenRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
 | `style` | `StyleOrFunction<TokenRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### TokenFieldValue

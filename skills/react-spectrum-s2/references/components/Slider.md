@@ -50,7 +50,35 @@ import {Slider} from '@react-spectrum/s2';
 <Slider />
 ```
 
+### Editable
+
+Place a `<SliderInput />` inside `<Slider>` when users should be able to precisely input a value within a text field alongside the slider.
+
+```tsx
+import {Slider, SliderInput} from '@react-spectrum/s2/Slider';
+
+<Slider
+  label="Opacity"
+  defaultValue={0.5}
+  maxValue={1}
+  step={0.01}
+  formatOptions={{style: 'percent'}}
+  >
+  {/*- begin highlight -*/}
+  <SliderInput />
+  {/*- end highlight -*/}
+</Slider>
+```
+
 ## API
+
+```tsx
+<Slider>
+  <SliderInput />
+</Slider>
+```
+
+### Slider
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
@@ -58,6 +86,7 @@ import {Slider} from '@react-spectrum/s2';
 | `aria-details` | `string | undefined` | — | Identifies the element (or elements) that provide a detailed, extended description for the object. |
 | `aria-label` | `string | undefined` | — | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string | undefined` | — | Identifies the element (or elements) that labels the current element. |
+| `children` | `ReactNode` | — | An optional `<SliderInput />` to allow editing the slider value within a text field. |
 | `contextualHelp` | `ReactNode` | — | A ContextualHelp element to place next to the label. |
 | `defaultValue` | `number | undefined` | — | The default value (uncontrolled). |
 | `fillOffset` | `number | undefined` | — | The offset from which to start the fill. |
@@ -83,3 +112,12 @@ import {Slider} from '@react-spectrum/s2';
 | `UNSAFE_className` | `UnsafeClassName | undefined` | — | Sets the CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |
 | `UNSAFE_style` | `CSSProperties | undefined` | — | Sets inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |
 | `value` | `number | undefined` | — | The current value (controlled). |
+
+### SliderInput
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `id` | `string | undefined` | — | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
+| `styles` | `StylesProp | undefined` | — | Spectrum-defined styles, returned by the `style()` macro. |
+| `UNSAFE_className` | `UnsafeClassName | undefined` | — | Sets the CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |
+| `UNSAFE_style` | `CSSProperties | undefined` | — | Sets inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. Only use as a **last resort**. Use the `style` macro via the `styles` prop instead. |

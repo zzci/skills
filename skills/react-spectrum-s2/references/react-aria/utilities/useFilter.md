@@ -10,7 +10,7 @@ parameters.
 string methods `startsWith`, `endsWith`, and `includes` could be used for this, but do not implement locale
 sensitive matching. `useFilter` provides options to allow ignoring case, diacritics, and Unicode normalization forms,
 which are implemented according to locale-specific rules. It automatically uses the current locale set by the application,
-either via the default browser language or via the [I18nProvider](I18nProvider.md).
+either via the default browser language or via the [I18nProvider](./I18nProvider.md).
 
 ## Example
 

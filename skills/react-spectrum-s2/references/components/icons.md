@@ -18,6 +18,7 @@ import Edit from "@react-spectrum/s2/icons/Edit";
 - Add
 - AddCircle
 - AddContent
+- AIMark
 - AlertDiamond
 - AlertTriangle
 - AlignBottom
@@ -241,6 +242,7 @@ import Edit from "@react-spectrum/s2/icons/Edit";
 - MicrophoneOff
 - Minimize
 - More
+- MoreVertical
 - Move
 - MovieCamera
 - MusicNote
@@ -471,9 +473,9 @@ import Edit from '@react-spectrum/s2/icons/Edit';
 |------|--------|
 | XS | 14px |
 | S | 16px |
-| M | 20px |
-| L | 22px |
-| XL | 26px |
+| M | 18px |
+| L | 20px |
+| XL | 22px |
 
 ## Custom icons
 

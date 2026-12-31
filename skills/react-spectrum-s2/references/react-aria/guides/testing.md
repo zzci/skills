@@ -202,17 +202,17 @@ it('my test case', async function () {
 Below is a list of the ARIA patterns testers currently supported by `createTester`. See the accompanying component testing docs pages for a sample of how to use
 the testers in your test suite.
 
-- [CheckboxGroup](./CheckboxGroup/testing.md)
-- [ComboBox](./ComboBox/testing.md)
-- Dialog via [Modal](./Modal/testing.md) / [Popover](./Popover/testing.md)
-- [GridList](./GridList/testing.md)
-- [ListBox](./ListBox/testing.md)
-- [Menu](./Menu/testing.md)
-- [RadioGroup](./RadioGroup/testing.md)
-- [Select](./Select/testing.md)
-- [Table](./Table/testing.md)
-- [Tabs](./Tabs/testing.md)
-- [Tree](./Tree/testing.md)
+- [CheckboxGroup](../testing/CheckboxGroup/testing.md)
+- [ComboBox](../testing/ComboBox/testing.md)
+- Dialog via [Modal](../testing/Modal/testing.md) / [Popover](../testing/Popover/testing.md)
+- [GridList](../testing/GridList/testing.md)
+- [ListBox](../testing/ListBox/testing.md)
+- [Menu](../testing/Menu/testing.md)
+- [RadioGroup](../testing/RadioGroup/testing.md)
+- [Select](../testing/Select/testing.md)
+- [Table](../testing/Table/testing.md)
+- [Tabs](../testing/Tabs/testing.md)
+- [Tree](../testing/Tree/testing.md)
 
 ## Related Types
 

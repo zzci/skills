@@ -94,7 +94,7 @@ let date = new ZonedDateTime(
 );
 ```
 
-See the [Calendar](Calendar.md#implementations) docs for details about the supported calendars.
+See the [Calendar](./Calendar.md#implementations) docs for details about the supported calendars.
 
 ### Eras
 
@@ -341,7 +341,7 @@ date.toDate('America/Los_Angeles'); // Thu Feb 03 2022 09:45:00 GMT-0800 (Pacifi
 
 ### To a date or time only
 
-A `ZonedDateTime` can be converted to a [CalendarDate](CalendarDate.md) or [Time](Time.md) object if only one of these components is needed.
+A `ZonedDateTime` can be converted to a [CalendarDate](./CalendarDate.md) or [Time](./Time.md) object if only one of these components is needed.
 
 Use the `toCalendarDate` function to convert a `ZonedDateTime` to a `CalendarDate`.
 
@@ -363,7 +363,7 @@ toTime(date); // 09:45
 
 ### To a date and time without a time zone
 
-A `ZonedDateTime` can be converted to a [CalendarDateTime](CalendarDateTime.md), which represents a date and time that is not in any specific time zone. Use this type to represent times that occur at the same local time regardless of the time zone, such as the time of New Years Eve fireworks which always occur at midnight. Most times are better stored as a `ZonedDateTime`.
+A `ZonedDateTime` can be converted to a [CalendarDateTime](./CalendarDateTime.md), which represents a date and time that is not in any specific time zone. Use this type to represent times that occur at the same local time regardless of the time zone, such as the time of New Years Eve fireworks which always occur at midnight. Most times are better stored as a `ZonedDateTime`.
 
 Use the `toCalendarDateTime` function to convert a `ZonedDateTime` to a `CalendarDateTime`.
 

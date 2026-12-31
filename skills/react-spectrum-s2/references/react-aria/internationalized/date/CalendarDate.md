@@ -4,7 +4,7 @@ A CalendarDate represents a date without any time components in a specific calen
 
 ## Introduction
 
-A `CalendarDate` object represents a date without any time components, in a specific calendar system such as the Gregorian calendar. Use this type to represent dates where the time is not important, such as a birthday or an all day calendar event. If you need to refer to a specific time, use a [CalendarDateTime](CalendarDateTime.md) or [ZonedDateTime](ZonedDateTime.md) instead.
+A `CalendarDate` object represents a date without any time components, in a specific calendar system such as the Gregorian calendar. Use this type to represent dates where the time is not important, such as a birthday or an all day calendar event. If you need to refer to a specific time, use a [CalendarDateTime](./CalendarDateTime.md) or [ZonedDateTime](./ZonedDateTime.md) instead.
 
 A `CalendarDate` can be created using the constructor. This example creates a date that represents February 3rd, 2022 in the Gregorian calendar system.
 
@@ -60,7 +60,7 @@ import {BuddhistCalendar} from '@internationalized/date';
 let date = new CalendarDate(new BuddhistCalendar(), 2563, 4, 30);
 ```
 
-See the [Calendar](Calendar.md#implementations) docs for details about the supported calendars.
+See the [Calendar](./Calendar.md#implementations) docs for details about the supported calendars.
 
 ### Eras
 
@@ -198,7 +198,7 @@ date.toDate(getLocalTimeZone()); // e.g. Thu Feb 03 2022 00:00:00 GMT-0500 (East
 
 ### To a date with time
 
-A `CalendarDate` can be converted to a [CalendarDateTime](CalendarDateTime.md) or [ZonedDateTime](ZonedDateTime.md) by providing an optional [Time](Time.md) object and/or time zone identifier.
+A `CalendarDate` can be converted to a [CalendarDateTime](./CalendarDateTime.md) or [ZonedDateTime](./ZonedDateTime.md) by providing an optional [Time](./Time.md) object and/or time zone identifier.
 
 A `CalendarDateTime` represents a date with a time, but not in any specific time zone. Use this type to represent times that occur at the same local time regardless of the time zone, such as the time of New Years Eve fireworks which always occur at midnight. Most times are better stored as a `ZonedDateTime`.
 

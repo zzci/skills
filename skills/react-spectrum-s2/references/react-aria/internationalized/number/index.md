@@ -29,4 +29,4 @@ let formatter = new NumberFormatter('en-US', {style: 'percent'});
 formatter.format(number); // '45%'
 ```
 
-See the docs for [NumberParser](NumberParser.md) and [NumberFormatter](NumberFormatter.md) to learn more.
+See the docs for [NumberParser](./NumberParser.md) and [NumberFormatter](./NumberFormatter.md) to learn more.

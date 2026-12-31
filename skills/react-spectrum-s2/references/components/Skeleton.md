@@ -35,13 +35,13 @@ Skeleton replaces text, images, and icons inside it with a placeholder shimmer e
 
 The following components are currently affected by Skeleton:
 
-- [Image](Image.md)
+- [Image](./Image.md)
 - `Text`
-- [Link](Link.md)
+- [Link](./Link.md)
 - `Icon`
-- [StatusLight](StatusLight.md)
-- [Badge](Badge.md)
-- [Meter](Meter.md)
+- [StatusLight](./StatusLight.md)
+- [Badge](./Badge.md)
+- [Meter](./Meter.md)
 
 Form components within a skeleton are also disabled.
 

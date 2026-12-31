@@ -82,7 +82,7 @@ import FolderGradient from '@react-spectrum/s2/illustrations/gradient/generic2/F
 
 ### User
 
-A `UserCard` represents a user profile. It includes an [Avatar](Avatar.md) and a `Content` section with `title` and `description` slots, along with an optional header image and `Footer`.
+A `UserCard` represents a user profile. It includes an [Avatar](./Avatar.md) and a `Content` section with `title` and `description` slots, along with an optional header image and `Footer`.
 
 ```tsx
 import {UserCard, CardPreview, Image, Content, Text, Footer} from '@react-spectrum/s2/Card';
@@ -226,7 +226,7 @@ import Select from '@react-spectrum/s2/icons/Select';
 
 ## Skeleton
 
-Wrap a card in a [Skeleton](Skeleton.md) to display a loading state. Placeholder text content and images are displayed in a skeleton style.
+Wrap a card in a [Skeleton](./Skeleton.md) to display a loading state. Placeholder text content and images are displayed in a skeleton style.
 
 ```tsx
 import {Skeleton} from '@react-spectrum/s2/Skeleton';
@@ -275,6 +275,9 @@ import {Card, CardPreview, Image, Content, Text} from '@react-spectrum/s2/Card';
 | `id` | `Key | undefined` | — | The unique id of the item. |
 | `isDisabled` | `boolean | undefined` | — | Whether the item is disabled. |
 | `onAction` | `(() => void) | undefined` | — | Handler that is called when a user performs an action on the item. The exact user event depends on the collection's `selectionBehavior` prop and the interaction modality. |
+| `onBlur` | `((e: FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element loses focus. |
+| `onFocus` | `((e: FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element receives focus. |
+| `onFocusChange` | `((isFocused: boolean) => void) | undefined` | — | Handler that is called when the element's focus status changes. |
 | `onPress` | `((e: PressEvent) => void) | undefined` | — | Handler that is called when the press is released over the target. |
 | `onPressChange` | `((isPressed: boolean) => void) | undefined` | — | Handler that is called when the press state changes. |
 | `onPressEnd` | `((e: PressEvent) => void) | undefined` | — | Handler that is called when a press interaction ends, either over the target or when the pointer leaves the target. |
@@ -299,7 +302,7 @@ import {Card, CardPreview, Image, Content, Text} from '@react-spectrum/s2/Card';
 <AssetCard>
   <CardPreview>
     <Image /> or <Illustration />
-  </CardView>
+  </CardPreview>
   <Content>
     <Text slot="title" />
     <ActionMenu />
@@ -319,6 +322,9 @@ import {Card, CardPreview, Image, Content, Text} from '@react-spectrum/s2/Card';
 | `id` | `Key | undefined` | — | The unique id of the item. |
 | `isDisabled` | `boolean | undefined` | — | Whether the item is disabled. |
 | `onAction` | `(() => void) | undefined` | — | Handler that is called when a user performs an action on the item. The exact user event depends on the collection's `selectionBehavior` prop and the interaction modality. |
+| `onBlur` | `((e: FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element loses focus. |
+| `onFocus` | `((e: FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element receives focus. |
+| `onFocusChange` | `((isFocused: boolean) => void) | undefined` | — | Handler that is called when the element's focus status changes. |
 | `onPress` | `((e: PressEvent) => void) | undefined` | — | Handler that is called when the press is released over the target. |
 | `onPressChange` | `((isPressed: boolean) => void) | undefined` | — | Handler that is called when the press state changes. |
 | `onPressEnd` | `((e: PressEvent) => void) | undefined` | — | Handler that is called when a press interaction ends, either over the target or when the pointer leaves the target. |
@@ -343,7 +349,7 @@ import {Card, CardPreview, Image, Content, Text} from '@react-spectrum/s2/Card';
 <UserCard>
   <CardPreview>
     <Image />
-  </CardView>
+  </CardPreview>
   <Avatar />
   <Content>
     <Text slot="title" />
@@ -365,6 +371,9 @@ import {Card, CardPreview, Image, Content, Text} from '@react-spectrum/s2/Card';
 | `id` | `Key | undefined` | — | The unique id of the item. |
 | `isDisabled` | `boolean | undefined` | — | Whether the item is disabled. |
 | `onAction` | `(() => void) | undefined` | — | Handler that is called when a user performs an action on the item. The exact user event depends on the collection's `selectionBehavior` prop and the interaction modality. |
+| `onBlur` | `((e: FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element loses focus. |
+| `onFocus` | `((e: FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element receives focus. |
+| `onFocusChange` | `((isFocused: boolean) => void) | undefined` | — | Handler that is called when the element's focus status changes. |
 | `onPress` | `((e: PressEvent) => void) | undefined` | — | Handler that is called when the press is released over the target. |
 | `onPressChange` | `((isPressed: boolean) => void) | undefined` | — | Handler that is called when the press state changes. |
 | `onPressEnd` | `((e: PressEvent) => void) | undefined` | — | Handler that is called when a press interaction ends, either over the target or when the pointer leaves the target. |
@@ -389,7 +398,7 @@ import {Card, CardPreview, Image, Content, Text} from '@react-spectrum/s2/Card';
 <ProductCard>
   <CardPreview>
     <Image slot="preview" />
-  </CardView>
+  </CardPreview>
   <Image slot="thumbnail" />
   <Content>
     <Text slot="title" />
@@ -413,6 +422,9 @@ import {Card, CardPreview, Image, Content, Text} from '@react-spectrum/s2/Card';
 | `id` | `Key | undefined` | — | The unique id of the item. |
 | `isDisabled` | `boolean | undefined` | — | Whether the item is disabled. |
 | `onAction` | `(() => void) | undefined` | — | Handler that is called when a user performs an action on the item. The exact user event depends on the collection's `selectionBehavior` prop and the interaction modality. |
+| `onBlur` | `((e: FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element loses focus. |
+| `onFocus` | `((e: FocusEvent<HTMLDivElement, Element>) => void) | undefined` | — | Handler that is called when the element receives focus. |
+| `onFocusChange` | `((isFocused: boolean) => void) | undefined` | — | Handler that is called when the element's focus status changes. |
 | `onPress` | `((e: PressEvent) => void) | undefined` | — | Handler that is called when the press is released over the target. |
 | `onPressChange` | `((isPressed: boolean) => void) | undefined` | — | Handler that is called when the press state changes. |
 | `onPressEnd` | `((e: PressEvent) => void) | undefined` | — | Handler that is called when a press interaction ends, either over the target or when the pointer leaves the target. |

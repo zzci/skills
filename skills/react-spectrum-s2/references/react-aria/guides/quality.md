@@ -129,7 +129,7 @@ React Aria components provide data attributes and render props to style these st
 - `data-hovered` – like `:hover`, but not applied on touch devices, preventing sticky hover states.
 - `data-focus-visible` – like `:focus-visible`, but not on input click or programmatic focus.
 
-These states also come with corresponding events such as `onPress` and `onHoverStart`. To use these events in your own custom components, see hooks such as [usePress](usePress.md), [useHover](useHover.md), [useMove](useMove.md), and [useFocusRing](useFocusRing.md).
+These states also come with corresponding events such as `onPress` and `onHoverStart`. To use these events in your own custom components, see hooks such as [usePress](../interactions/usePress.md), [useHover](../interactions/useHover.md), [useMove](../interactions/useMove.md), and [useFocusRing](../interactions/useFocusRing.md).
 
 Read our blog post series to learn more about the intricacies behind these interactions.
 
@@ -137,4 +137,4 @@ Read our blog post series to learn more about the intricacies behind these inter
 - [Building a Button Part 2: Hover Interactions](blog/building-a-button-part-2.md)
 - [Building a Button Part 3: Keyboard Focus Behavior](blog/building-a-button-part-3.md)
 
-Higher level interaction patterns such as [selection](selection.md) and [drag and drop](dnd.md) are also built on top of these low level primitives.
+Higher level interaction patterns such as [selection](./selection.md) and [drag and drop](./dnd.md) are also built on top of these low level primitives.

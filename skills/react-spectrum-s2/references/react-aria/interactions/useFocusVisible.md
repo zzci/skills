@@ -32,7 +32,19 @@ the [:focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-vis
 in CSS.
 
 To determine whether a focus ring should be visible for an individual component rather than
-globally, see [useFocusRing](useFocusRing.md).
+globally, see [useFocusRing](./useFocusRing.md).
+
+### Making focus visible
+
+For the most part, focus visibility is handled automatically by `useFocusVisible`. However, if you need to
+manually show the focus ring, such as when moving focus programmatically to the first item
+of an invalid form, you can use `setInteractionModality`.
+
+```tsx
+import {setInteractionModality} from 'react-aria/useFocusVisible';
+
+setInteractionModality('keyboard');
+```
 
 ## API
 

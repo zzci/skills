@@ -5,7 +5,7 @@ to update the data over time. Manages loading and error states, pagination, and 
 
 ## Introduction
 
-`useAsyncList` extends on [useListData](useListData.md), adding support for async loading, pagination, sorting, and filtering.
+`useAsyncList` extends on [useListData](./useListData.md), adding support for async loading, pagination, sorting, and filtering.
 It manages loading and error states, supports abortable requests, and works with any data fetching library or the built-in
 browser [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) API.
 
@@ -23,7 +23,7 @@ browser [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) API.
 ## Example
 
 To construct an async list, pass a `load` function to `useAsyncList` that returns the items to render.
-You can use the state returned by `useAsyncList` to render a [collection component](collections.md).
+You can use the state returned by `useAsyncList` to render a [collection component](../guides/collections.md).
 
 This example fetches a list of Pokemon from an API and displays them in a Picker. It uses
 [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) to load the data, passing through the abort signal
@@ -228,4 +228,4 @@ let list = useAsyncList({
 ## Client side updates
 
 All client side updating methods supported by `useListData` are also supported by `useAsyncList`.
-See the docs for [useListData](useListData.md) for more details.
+See the docs for [useListData](./useListData.md) for more details.

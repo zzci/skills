@@ -15,41 +15,41 @@ import {Ellipsis, FolderOpen, Pencil, Copy, Trash, Share, Mail, Smartphone, Inst
   </Button>
   <Menu>
     <MenuSection>
-      <MenuItem onAction={() => alert('open')}>
+      <MenuItem onAction={() => alert('open')} textValue="Open">
         <FolderOpen />
         <Text slot="label">Open</Text>
         <Keyboard>⌘O</Keyboard>
       </MenuItem>
-      <MenuItem onAction={() => alert('rename')}>
+      <MenuItem onAction={() => alert('rename')} textValue="Rename">
         <Pencil />
         <Text slot="label">Rename…</Text>
         <Keyboard>⌘R</Keyboard>
       </MenuItem>
-      <MenuItem onAction={() => alert('duplicate')}>
+      <MenuItem onAction={() => alert('duplicate')} textValue="Duplicate">
         <Copy />
         <Text slot="label">Duplicate</Text>
         <Keyboard>⌘D</Keyboard>
       </MenuItem>
-      <MenuItem onAction={() => alert('delete')}>
+      <MenuItem onAction={() => alert('delete')} textValue="Delete">
         <Trash />
         <Text slot="label">Delete…</Text>
         <Keyboard>⌘⌫</Keyboard>
       </MenuItem>
       <SubmenuTrigger>
-        <MenuItem>
+        <MenuItem textValue="Share">
           <Share />
           <Text slot="label">Share</Text>
         </MenuItem>
         <Menu>
-          <MenuItem>
+          <MenuItem textValue="Email">
             <Mail />
             <Text slot="label">Email</Text>
           </MenuItem>
-          <MenuItem>
+          <MenuItem textValue="SMS">
             <Smartphone />
             <Text slot="label">SMS</Text>
           </MenuItem>
-          <MenuItem>
+          <MenuItem textValue="Instagram">
             <Instagram />
             <Text slot="label">Instagram</Text>
           </MenuItem>
@@ -73,6 +73,7 @@ import {Check, ChevronRight, Dot} from 'lucide-react';
 import {
   Menu as AriaMenu,
   MenuItem as AriaMenuItem,
+  MenuLoadMoreItem as AriaMenuLoadMoreItem,
   MenuSection as AriaMenuSection,
   MenuTrigger as AriaMenuTrigger,
   SubmenuTrigger as AriaSubmenuTrigger,
@@ -80,12 +81,14 @@ import {
   Separator,
   Keyboard,
   type MenuItemProps,
+  type MenuLoadMoreItemProps,
   type MenuProps,
   type MenuSectionProps,
   type MenuTriggerProps,
   type SubmenuTriggerProps
 } from 'react-aria-components/Menu';
 import {Popover} from './Popover';
+import {ProgressCircle} from './ProgressCircle';
 import {Text} from './Content';
 import React from 'react';
 import './Menu.css';
@@ -105,6 +108,14 @@ export function MenuTrigger(props: MenuTriggerProps) {
 
 export function Menu<T>(props: MenuProps<T>) {
   return <AriaMenu {...props}>{props.children}</AriaMenu>;
+}
+
+export function MenuLoadMoreItem(props: MenuLoadMoreItemProps) {
+  return (
+    <AriaMenuLoadMoreItem {...props}>
+      <ProgressCircle isIndeterminate aria-label="Loading more..." />
+    </AriaMenuLoadMoreItem>
+  );
 }
 
 export function MenuItem(props: Omit<MenuItemProps, 'children'> & {children?: React.ReactNode}) {
@@ -184,6 +195,14 @@ export {Text, Header, Separator, Keyboard};
     font-style: italic;
     min-height: var(--spacing-8);
   }
+}
+
+.react-aria-MenuLoadingIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  grid-column: 1 / -1;
 }
 
 .react-aria-MenuItem {
@@ -509,7 +528,7 @@ export function SubmenuTrigger(props: SubmenuTriggerProps) {
 
 ## Content
 
-`Menu` follows the [Collection Components API](collections.md?component=Menu), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
+`Menu` follows the [Collection Components API](../guides/collections.md?component=Menu), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
 
 ```tsx
 import {MenuTrigger, Menu, MenuItem} from 'vanilla-starter/Menu';
@@ -667,6 +686,51 @@ import {Button} from 'vanilla-starter/Button';
 </MenuTrigger>
 ```
 
+### Asynchronous loading
+
+Use [renderEmptyState](#empty-state) to display a loading indicator during initial load. To enable infinite scrolling, render a `<MenuLoadMoreItem>` at the end of the menu. Use whatever data fetching library you prefer — this example uses `useAsyncList` from `react-stately`.
+
+```tsx
+import {MenuTrigger, Menu, MenuItem, MenuLoadMoreItem} from 'vanilla-starter/Menu';
+import {Button} from 'vanilla-starter/Button';
+import {Collection} from 'react-aria-components/Collection';
+import {useAsyncList} from 'react-aria-components/useAsyncList';
+
+interface Character {
+  name: string;
+  birth_year: string;
+}
+
+function AsyncMenuExample() {
+  let list = useAsyncList<Character>({
+    async load({signal, cursor}) {
+      if (cursor) cursor = cursor.replace(/^http:\/\//i, 'https://');
+      let res = await fetch(cursor || 'https://swapi.py4e.com/api/people/', {signal});
+      let json = await res.json();
+      return {items: json.results, cursor: json.next};
+    }
+  });
+
+  return (
+    <MenuTrigger>
+      <Button>Select Character</Button>
+      <Menu
+        aria-label="Characters"
+        renderEmptyState={() => list.loadingState === 'loading' ? 'Loading…' : 'No characters found'}>
+        <Collection items={list.items}>
+          {(item) => <MenuItem id={item.name}>{item.name}</MenuItem>}
+        </Collection>
+        {/*- begin highlight -*/}
+        <MenuLoadMoreItem
+          onLoadMore={list.loadMore}
+          isLoading={list.loadingState === 'loadingMore'} />
+        {/*- end highlight -*/}
+      </Menu>
+    </MenuTrigger>
+  );
+}
+```
+
 ### Links
 
 Use the `href` prop on a `<MenuItem>` to create a link.
@@ -700,9 +764,25 @@ By default, links are rendered as an `<a>` element. Use the `render` prop to int
   } />
 ```
 
+### Empty state
+
+```tsx
+import {MenuTrigger, Menu} from 'vanilla-starter/Menu';
+import {Button} from 'vanilla-starter/Button';
+
+<MenuTrigger>
+  <Button>Actions</Button>
+  <Menu
+    aria-label="Actions"
+    renderEmptyState={() => 'No actions available.'}>
+    {[]}
+  </Menu>
+</MenuTrigger>
+```
+
 ### Autocomplete
 
-Popovers can include additional components as siblings of a menu. This example uses an [Autocomplete](Autocomplete.md) with a [SearchField](SearchField.md) to let the user filter the items.
+Popovers can include additional components as siblings of a menu. This example uses an [Autocomplete](./Autocomplete.md) with a [SearchField](./SearchField.md) to let the user filter the items.
 
 ```tsx
 import {Autocomplete, useFilter} from 'react-aria-components/Autocomplete';
@@ -741,7 +821,7 @@ function Example() {
 
 ## Selection
 
-Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` prop of the items. Items can be disabled with the `isDisabled` prop. See the [selection guide](selection.md?component=Menu) for more details.
+Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the `id` prop of the items. Items can be disabled with the `isDisabled` prop. See the [selection guide](../guides/selection.md?component=Menu) for more details.
 
 ```tsx
 import type {Selection} from 'react-aria-components/Menu';
@@ -825,7 +905,7 @@ function Example() {
 
 ### Custom trigger
 
-`MenuTrigger` works with any pressable React Aria component (e.g. [Button](Button.md), [Link](Link.md), etc.). Use the `<Pressable>` component or [usePress](usePress.md) hook to wrap a custom trigger element such as a third party component or DOM element.
+`MenuTrigger` works with any pressable React Aria component (e.g. [Button](./Button.md), [Link](./Link.md), etc.). Use the `<Pressable>` component or [usePress](../interactions/usePress.md) hook to wrap a custom trigger element such as a third party component or DOM element.
 
 ```tsx
 import {Pressable} from 'react-aria-components/Menu';
@@ -962,6 +1042,7 @@ import {Button} from 'react-aria-components/Button';
           <Menu />
         </Popover>
       </SubmenuTrigger>
+      <MenuLoadMoreItem />
     </Menu>
   </Popover>
 </MenuTrigger>
@@ -1067,13 +1148,14 @@ import {Button} from 'react-aria-components/Button';
 | `onWheel` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `onWheelCapture` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
 | `render` | `DOMRenderFunction<"div", MenuRenderProps> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
-| `renderEmptyState` | `(() => ReactNode) | undefined` | — | Provides content to display when there are no items in the list. |
+| `renderEmptyState` | `(() => ReactNode) | undefined` | — | Provides content to display when there are no items in the menu. |
 | `selectedKeys` | `"all" | Iterable<Key> | undefined` | — | The currently selected keys in the collection (controlled). |
 | `selectionMode` | `SelectionMode | undefined` | — | The type of selection that is allowed in the collection. |
 | `shouldCloseOnSelect` | `boolean | undefined` | — | Whether the menu should close when the menu item is selected. |
 | `shouldFocusWrap` | `boolean | undefined` | — | Whether keyboard navigation is circular. |
 | `slot` | `string | null | undefined` | — | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<MenuRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 
 ### MenuItem
@@ -1175,6 +1257,7 @@ import {Button} from 'react-aria-components/Button';
 | `routerOptions` | `undefined` | — | Options for the configured client side router. |
 | `shouldCloseOnSelect` | `boolean | undefined` | — | Whether the menu should close when the menu item is selected. |
 | `style` | `StyleOrFunction<MenuItemRenderProps> | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `target` | `React.HTMLAttributeAnchorTarget | undefined` | — | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 | `textValue` | `string | undefined` | — | A string representation of the item's contents, used for features like typeahead. |
 | `translate` | `"no" | "yes" | undefined` | — |  |
@@ -1266,6 +1349,7 @@ import {Button} from 'react-aria-components/Button';
 | `selectionMode` | `SelectionMode | undefined` | — | The type of selection that is allowed in the collection. |
 | `shouldCloseOnSelect` | `boolean | undefined` | — | Whether the menu should close when the menu item is selected. |
 | `style` | `React.CSSProperties | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
 | `translate` | `"no" | "yes" | undefined` | — |  |
 | `value` | `T | undefined` | — | The object value that this section represents. When using dynamic collections, this is set automatically. |
 
@@ -1275,3 +1359,85 @@ import {Button} from 'react-aria-components/Button';
 |------|------|---------|-------------|
 | `children` | `React.ReactElement<React.JSXElementConstructor<any> | unknown, string>[]` | — | The contents of the SubmenuTrigger. The first child should be an Item (the trigger) and the second child should be the Popover (for the submenu). |
 | `delay` | `number | undefined` | 200 | The delay time in milliseconds for the submenu to appear after hovering over the trigger. |
+
+### MenuLoadMoreItem
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `React.ReactNode` | — | The load more spinner to render when loading additional items. |
+| `className` | `string | undefined` | 'react-aria-MenuLoadingIndicator' | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `dir` | `string | undefined` | — |  |
+| `hidden` | `boolean | undefined` | — |  |
+| `inert` | `boolean | undefined` | — |  |
+| `isLoading` | `boolean | undefined` | — | Whether or not the loading spinner should be rendered or not. |
+| `lang` | `string | undefined` | — |  |
+| `onAnimationEnd` | `React.AnimationEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onAnimationEndCapture` | `React.AnimationEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onAnimationIteration` | `React.AnimationEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onAnimationIterationCapture` | `React.AnimationEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onAnimationStart` | `React.AnimationEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onAnimationStartCapture` | `React.AnimationEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onAuxClick` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onAuxClickCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onClick` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onClickCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onContextMenu` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onContextMenuCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onDoubleClick` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onDoubleClickCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onGotPointerCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onGotPointerCaptureCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onLoadMore` | `(() => any) | undefined` | — | Handler that is called when more items should be loaded, e.g. while scrolling near the bottom. |
+| `onLostPointerCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onLostPointerCaptureCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseDown` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseDownCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseEnter` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseLeave` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseMove` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseMoveCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseOut` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseOutCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseOver` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseOverCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseUp` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onMouseUpCapture` | `React.MouseEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerCancel` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerCancelCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerDown` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerDownCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerEnter` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerLeave` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerMove` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerMoveCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerOut` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerOutCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerOver` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerOverCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerUp` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onPointerUpCapture` | `React.PointerEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onScroll` | `React.UIEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onScrollCapture` | `React.UIEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTouchCancel` | `React.TouchEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTouchCancelCapture` | `React.TouchEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTouchEnd` | `React.TouchEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTouchEndCapture` | `React.TouchEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTouchMove` | `React.TouchEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTouchMoveCapture` | `React.TouchEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTouchStart` | `React.TouchEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTouchStartCapture` | `React.TouchEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTransitionCancel` | `React.TransitionEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTransitionCancelCapture` | `React.TransitionEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTransitionEnd` | `React.TransitionEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTransitionEndCapture` | `React.TransitionEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTransitionRun` | `React.TransitionEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTransitionRunCapture` | `React.TransitionEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTransitionStart` | `React.TransitionEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onTransitionStartCapture` | `React.TransitionEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onWheel` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
+| `onWheelCapture` | `React.WheelEventHandler<HTMLDivElement> | undefined` | — |  |
+| `render` | `DOMRenderFunction<"div", undefined> | undefined` | — | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an   `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop   as appropriate. |
+| `scrollOffset` | `number | undefined` | 1 | The amount of offset from the bottom of your scrollable region that should trigger load more. Uses a percentage value relative to the scroll body's client height. Load more is then triggered when your current scroll position's distance from the bottom of the currently loaded list of items is less than or equal to the provided value. (e.g. 1 = 100% of the scroll region's height). |
+| `style` | `React.CSSProperties | undefined` | — | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
+| `suppressHydrationWarning` | `boolean | undefined` | — | A React-only flag that suppresses the warning React normally logs when an element's server-rendered content doesn't match the client render during hydration. See [React docs](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors). |
+| `translate` | `"no" | "yes" | undefined` | — |  |

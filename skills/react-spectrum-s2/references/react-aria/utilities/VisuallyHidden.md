@@ -88,7 +88,7 @@ import {VisuallyHidden} from 'react-aria/VisuallyHidden';
 | `onAuxClick` | `React.MouseEventHandler<FocusableElement> | undefined` | — |  |
 | `onAuxClickCapture` | `React.MouseEventHandler<FocusableElement> | undefined` | — |  |
 | `onBeforeInput` | `React.InputEventHandler<FocusableElement> | undefined` | — |  |
-| `onBeforeInputCapture` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
+| `onBeforeInputCapture` | `React.InputEventHandler<FocusableElement> | undefined` | — |  |
 | `onBeforeToggle` | `React.ToggleEventHandler<FocusableElement> | undefined` | — |  |
 | `onBlur` | `React.FocusEventHandler<FocusableElement> | undefined` | — |  |
 | `onBlurCapture` | `React.FocusEventHandler<FocusableElement> | undefined` | — |  |
@@ -96,8 +96,8 @@ import {VisuallyHidden} from 'react-aria/VisuallyHidden';
 | `onCanPlayCapture` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
 | `onCanPlayThrough` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
 | `onCanPlayThroughCapture` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
-| `onChange` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
-| `onChangeCapture` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
+| `onChange` | `React.ChangeEventHandler<FocusableElement, Element> | undefined` | — |  |
+| `onChangeCapture` | `React.ChangeEventHandler<FocusableElement, Element> | undefined` | — |  |
 | `onClick` | `React.MouseEventHandler<FocusableElement> | undefined` | — |  |
 | `onClickCapture` | `React.MouseEventHandler<FocusableElement> | undefined` | — |  |
 | `onCompositionEnd` | `React.CompositionEventHandler<FocusableElement> | undefined` | — |  |
@@ -144,10 +144,10 @@ import {VisuallyHidden} from 'react-aria/VisuallyHidden';
 | `onFocusCapture` | `React.FocusEventHandler<FocusableElement> | undefined` | — |  |
 | `onGotPointerCapture` | `React.PointerEventHandler<FocusableElement> | undefined` | — |  |
 | `onGotPointerCaptureCapture` | `React.PointerEventHandler<FocusableElement> | undefined` | — |  |
-| `onInput` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
-| `onInputCapture` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
-| `onInvalid` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
-| `onInvalidCapture` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
+| `onInput` | `React.InputEventHandler<FocusableElement> | undefined` | — |  |
+| `onInputCapture` | `React.InputEventHandler<FocusableElement> | undefined` | — |  |
+| `onInvalid` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
+| `onInvalidCapture` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
 | `onKeyDown` | `React.KeyboardEventHandler<FocusableElement> | undefined` | — |  |
 | `onKeyDownCapture` | `React.KeyboardEventHandler<FocusableElement> | undefined` | — |  |
 | `onKeyUp` | `React.KeyboardEventHandler<FocusableElement> | undefined` | — |  |
@@ -200,8 +200,8 @@ import {VisuallyHidden} from 'react-aria/VisuallyHidden';
 | `onProgressCapture` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
 | `onRateChange` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
 | `onRateChangeCapture` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
-| `onReset` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
-| `onResetCapture` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
+| `onReset` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
+| `onResetCapture` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
 | `onScroll` | `React.UIEventHandler<FocusableElement> | undefined` | — |  |
 | `onScrollCapture` | `React.UIEventHandler<FocusableElement> | undefined` | — |  |
 | `onScrollEnd` | `React.UIEventHandler<FocusableElement> | undefined` | — |  |
@@ -214,8 +214,8 @@ import {VisuallyHidden} from 'react-aria/VisuallyHidden';
 | `onSelectCapture` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
 | `onStalled` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
 | `onStalledCapture` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
-| `onSubmit` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
-| `onSubmitCapture` | `React.FormEventHandler<FocusableElement> | undefined` | — |  |
+| `onSubmit` | `React.SubmitEventHandler<FocusableElement> | undefined` | — |  |
+| `onSubmitCapture` | `React.SubmitEventHandler<FocusableElement> | undefined` | — |  |
 | `onSuspend` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
 | `onSuspendCapture` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
 | `onTimeUpdate` | `React.ReactEventHandler<FocusableElement> | undefined` | — |  |
@@ -259,5 +259,5 @@ options as the component, and returns props to spread onto the element that shou
 
 ## Example
 
-See [useRadioGroup](RadioGroup/useRadioGroup.md#styling) and [useCheckbox](Checkbox/useCheckbox.md#styling)
+See [useRadioGroup](../components/RadioGroup/useRadioGroup.md#styling) and [useCheckbox](../components/Checkbox/useCheckbox.md#styling)
 for examples of using `VisuallyHidden` to hide native form elements visually.

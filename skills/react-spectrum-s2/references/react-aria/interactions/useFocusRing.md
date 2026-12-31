@@ -39,7 +39,7 @@ This helps keyboard users determine which element on a page or in an application
 navigate around. Focus rings are only visible when interacting with a keyboard so as not to distract mouse
 and touch screen users.
 
-If CSS classes are being used for styling, see the [FocusRing](FocusRing.md) component for a shortcut.
+If CSS classes are being used for styling, see the [FocusRing](./FocusRing.md) component for a shortcut.
 
 ## API
 

@@ -7,7 +7,7 @@ based drag and drop, in addition to full parity for keyboard and screen reader u
 
 React Aria supports traditional mouse and touch based drag and drop, but also implements keyboard and screen reader friendly interactions. Users can press <Keyboard>Enter</Keyboard> on a draggable element to enter drag and drop mode. Then, they can press <Keyboard>Tab</Keyboard> to navigate between drop targets, and <Keyboard>Enter</Keyboard> to drop or <Keyboard>Escape</Keyboard> to cancel. Touch screen reader users can also drag by double tapping to activate drag and drop mode, swiping between drop targets, and double tapping again to drop.
 
-See the [drag and drop guide](dnd.md) to learn more.
+See the [drag and drop guide](../guides/dnd.md) to learn more.
 
 ## Example
 
@@ -248,6 +248,8 @@ function Draggable() {
   <DropTarget />
 </div>
 ```
+
+To restrict mouse and touch dragging to the drag button as well, spread both `dragProps` and the button props onto the drag button element instead of the parent element.
 
 ## Disabling dragging
 

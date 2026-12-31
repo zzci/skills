@@ -311,7 +311,7 @@ npm install @react-spectrum/s2
       </Step>
 
       <Step>
-        <Counter/>Create `app/provider.tsx`. This should render a [Provider](Provider.md) to set the locale, page background, and color scheme, load Spectrum fonts, and integrate with the Next.js router. When using S2 together with other versions of Spectrum, ensure that the S2 provider is the inner-most provider.
+        <Counter/>Create `app/provider.tsx`. This should render a [Provider](../components/Provider.md) to set the locale, page background, and color scheme, load Spectrum fonts, and integrate with the Next.js router. When using S2 together with other versions of Spectrum, ensure that the S2 provider is the inner-most provider.
 
         ```tsx
         // app/provider.tsx
@@ -413,7 +413,7 @@ npm install @react-spectrum/s2
       </Step>
 
       <Step>
-        <Counter/>In your root layout, determine the user's preferred language in a `loader` function and render a [Provider](Provider.md) to set the locale, page background, and color scheme, load Spectrum fonts, and integrate with React Router. When using S2 together with other versions of Spectrum, ensure that the S2 provider is the inner-most provider.
+        <Counter/>In your root layout, determine the user's preferred language in a `loader` function and render a [Provider](../components/Provider.md) to set the locale, page background, and color scheme, load Spectrum fonts, and integrate with React Router. When using S2 together with other versions of Spectrum, ensure that the S2 provider is the inner-most provider.
 
         ```tsx
         // app/root.tsx
@@ -620,7 +620,7 @@ npm install @react-spectrum/s2
 ## Routers
 
 <Step>
-  <Counter/>Render a [Provider](Provider.md) at the root of your app to set the locale, page background, and color scheme, load Spectrum fonts, and integrate with your client side router. When using S2 together with other versions of Spectrum, ensure that the S2 provider is the inner-most provider.
+  <Counter/>Render a [Provider](../components/Provider.md) at the root of your app to set the locale, page background, and color scheme, load Spectrum fonts, and integrate with your client side router. When using S2 together with other versions of Spectrum, ensure that the S2 provider is the inner-most provider.
 
   A `router` has two properties:
 
