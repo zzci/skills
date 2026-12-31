@@ -22,6 +22,7 @@ npx skills add zzci/skills --skill pma-bun --global
 npx skills add zzci/skills --skill react-spectrum-s2 --global
 npx skills add zzci/skills --skill bkd --global
 npx skills add zzci/skills --skill gitea --global
+npx skills add zzci/skills --skill esw --global
 ```
 
 ### Project (current project only)
@@ -40,6 +41,7 @@ npx skills add zzci/skills --skill pma-bun
 npx skills add zzci/skills --skill react-spectrum-s2
 npx skills add zzci/skills --skill bkd
 npx skills add zzci/skills --skill gitea
+npx skills add zzci/skills --skill esw
 
 # List available skills
 npx skills add zzci/skills --list
@@ -152,3 +154,4 @@ in [React Spectrum Skills Source](docs/sources/react-spectrum.md).
 | [react-spectrum-s2](skills/react-spectrum-s2/) | React Spectrum S2 implementation guide — component selection, usage, styling, testing, and bundled React Aria references |
 | [bkd](skills/bkd/) | BKD kanban board operator — REST API workflows for projects, issues, cron jobs, event-driven L1 plus multiple cron-driven L2 workstreams and L3 execution, multi-subtask orchestration with worktree/simple modes, logs filter quality assessment, and branch merge strategies |
 | [gitea](skills/gitea/) | Gitea REST API operator — curl-based `/api/v1` reference for repos, files, issues, PRs, releases, labels, milestones, actions, packages, wiki, search, server setup, and forced non-GitHub to Gitea routing |
+| [esw](skills/esw/) | 3D scene guide for architecture, interiors, gardens, and planting — rebuild, optimize, and new-design modes, quantitative acceptance standards, a three-member review committee, and a continuous iteration loop |
